@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Relay Test Manager</title>
+<title>Electrical Test Workstation</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2438">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -81,17 +81,78 @@ body{background-image:none;--shadow:0 1px 2px #0f243814,0 6px 18px #0f24380f}
 .bars{display:flex;align-items:flex-end;gap:6px;height:124px}.bars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;font-size:11px;padding:0}.bars i{display:block;min-width:0;width:70%;padding:0;border-radius:5px 5px 0 0;background:linear-gradient(#14b8a6,#1d4ed8)}.bars span{color:var(--mute)}
 .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
 .steps button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);padding:10px 0;font:inherit;cursor:pointer;text-align:left}.steps em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+
+.g4{background:#b45309}.g5{background:#be123c}.g6{background:#0369a1}
+.panel{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);padding:8px 10px}
+.relay{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-top:1px solid var(--line)}.panel small,.relay small{display:block;color:var(--mute);font-size:12px}.relay>div:first-child{min-width:0;overflow-wrap:anywhere}
+.xrow{display:flex;gap:6px;margin-top:6px}summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.full{grid-column:1/-1}.err{color:#b45309;font-weight:600}.badge.REVIEW{background:#fef3c7;color:#92400e}.star{background:none;border:0;font-size:22px;color:var(--line);cursor:pointer}.star.on{color:#f59e0b}
+@media(min-width:761px){body.mini nav{width:62px}body.mini nav button{font-size:0;justify-content:center}body.mini nav i{font-size:11px}body.mini nav .grp{height:6px;padding:0}body.mini main{margin-left:62px}#menu{display:block}}
+
+/* ---- Version 5 look ---- */
+:root{--bg:#f7f9fb;--card:#fff;--line:#e3e8ef;--acc:#0b7285;--soft:#eef2f6;--head:#0b1a2b}
+body.dark{--bg:#0c131b;--card:#131d28;--line:#223041;--soft:#1a2735;--acc:#1595ab}
+body{background:var(--bg);line-height:1.45}
+header{position:fixed;inset:0 0 auto 0;height:54px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:0 10px;background:var(--head);border-bottom:2px solid #f59e0b;z-index:6}
+header .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}header .title b{font-size:15px}
+header>button{background:none;border:0;color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:22px;padding:0;flex:none;cursor:pointer}header>button:hover{background:#ffffff1a}
+#more{position:absolute;right:8px;top:52px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0004;padding:6px;min-width:200px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:.16s}#more.open{visibility:visible;opacity:1;transform:none}
+#more button{display:block;width:100%;background:none;color:var(--ink);border:0;text-align:left;padding:11px 12px;border-radius:8px;cursor:pointer;font:inherit}#more button:hover{background:var(--soft)}#more button[hidden]{display:none}
+#nav{display:flex;flex-direction:column;position:fixed;top:56px;bottom:0;left:0;width:84px;background:var(--card);border-right:1px solid var(--line);padding:8px 6px;gap:4px;z-index:5;overflow:visible;box-shadow:none}
+#nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;padding:10px 0;background:none;border:0;border-radius:12px;color:var(--mute);font:600 11px system-ui,sans-serif;cursor:pointer}
+#nav button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}.ic{width:22px;height:22px;flex:none}
+main{margin:0 auto;padding:68px 18px 30px;max-width:1080px;box-sizing:content-box}
+@media(min-width:761px){body main,body.mini main{margin-left:max(84px,calc((100vw - 1116px)/2 + 42px))}body.mini #nav{width:84px}}
+@media(max-width:760px){#nav{top:auto;right:0;width:auto;height:62px;flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}#nav button{flex:1;padding:4px 0;font-size:11px}main{margin:0;padding:66px 14px 92px;box-sizing:border-box}.toast{bottom:74px}header small{display:none}}
+main.enter>*{animation:rise .26s ease both}main.enter>*:nth-child(2){animation-delay:.03s}main.enter>*:nth-child(3){animation-delay:.06s}main.enter>*:nth-child(n+4){animation-delay:.09s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{transition:background-color .15s,color .15s,transform .1s}button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1{font-size:22px;letter-spacing:-.01em}h2{font-size:15px}
+.card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0;margin-bottom:8px}.card.warn{border:0;border-left:4px solid #d97706;background:var(--card);padding:10px 12px}
+.cols .card{border:0}.cols .card:nth-child(2){background:var(--card);border-radius:14px;padding:14px;box-shadow:0 1px 3px #0f243818}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;transition:border-color .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+table{background:transparent}th,td{border:0;border-bottom:1px solid var(--line);padding:8px 6px}th{background:transparent;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+#rows input,#rows select{padding:7px}
+.btn{border-radius:8px;font-weight:600}
+.pagehead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}.pagehead h1{margin:0}.pagehead input{max-width:340px}
+.strip{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 14px;scrollbar-width:none}.strip button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:9px 11px;white-space:nowrap;cursor:pointer;font:600 13px system-ui,sans-serif}.strip button.on{color:var(--ink);border-bottom-color:var(--acc)}.strip .back{color:var(--acc)}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.seg button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:20px;padding:7px 14px;white-space:nowrap;cursor:pointer;font:inherit;font-size:13px}.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2.rule{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}.link{background:none;border:0;color:var(--acc);cursor:pointer;font:600 12px system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:14px 6px}.app{background:none;border:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font:inherit;font-size:12px;line-height:1.25;text-align:center;padding:2px}
+.app i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;min-width:0;color:#fff;transition:transform .16s,box-shadow .16s}.app i .ic{width:26px;height:26px}.app:hover i{transform:translateY(-3px);box-shadow:0 8px 18px #0f243833}
+.welcome>small{color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}.welcome h1{margin:4px 0 12px;font-size:26px}
+.start{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(120deg,#0b1a2b,#0b5f73);color:#fff;border:0;border-radius:16px;padding:16px 18px;cursor:pointer;font:inherit}.start span:nth-child(2){flex:1}.start b{display:block;font-size:17px}.start small{display:block;color:#b8dbe3}.start>.ic{color:#fbbf24;width:30px;height:30px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:4px solid #d97706;background:var(--card);padding:9px 12px;border-radius:6px;font-size:13px}.banner .btn{margin:0;white-space:nowrap}
+.strip4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px}.strip4 div{padding:4px 10px;border-left:1px solid var(--line)}.strip4 div:first-child{border:0;padding-left:0}.strip4 b{display:block;font-size:26px;font-weight:650}.strip4 span{font-size:11px;color:var(--mute)}.strip4 .bad b{color:#dc2626}.strip4 .mid b{color:#d97706}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px}.bars{height:110px}
+.list{margin-top:10px}.list h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 0}
+.li{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:12px 4px;text-align:left;cursor:pointer;font:inherit}.li:hover{background:var(--soft)}.li[hidden]{display:none}.li small{display:block;color:var(--mute);font-size:12px}
+.steps3{display:flex;list-style:none;padding:0;margin:0 0 14px}.steps3 li{flex:1;min-width:0;border-bottom:3px solid var(--line);transition:border-color .25s}.steps3 li.done,.steps3 li.now{border-color:var(--acc)}.steps3 button{display:grid;grid-template-columns:24px 1fr;column-gap:7px;background:none;border:0;color:var(--ink);text-align:left;padding:0 2px 8px;width:100%;cursor:pointer;font:inherit}.steps3 button:disabled{opacity:.45;cursor:default}
+.steps3 em{grid-row:span 2;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border:2px solid var(--line)}.steps3 .now em,.steps3 .done em{background:var(--acc);border-color:var(--acc);color:#fff}.steps3 small{color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stepbody{animation:rise .25s ease}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;padding:8px 0}.facts small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase}
+.actrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px}.act{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;font:inherit}.act small{display:block;color:var(--mute);font-size:12px}.act.primary{background:var(--acc);border-color:var(--acc);color:#fff}.act.primary small{color:#ffffffc0}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0;padding:10px;background:var(--soft);border-radius:10px}
+.item{border-width:0 0 1px 3px;border-radius:0;background:transparent}.item.g0,.item.g1,.item.g2,.item.g3{background:transparent}
+.panel{border-width:0 0 0 3px;border-color:var(--acc);border-radius:0}.phead{background:transparent}
+.palette{position:fixed;inset:0;background:#0008;z-index:8;display:flex;justify-content:center;align-items:flex-start;padding:60px 12px;animation:fade .15s}.palette>div{background:var(--card);border-radius:14px;width:100%;max-width:560px;max-height:80vh;overflow:auto;padding:12px}.palette .li{justify-content:flex-start}@keyframes fade{from{opacity:0}}
+.modal{animation:fade .15s}.box{animation:rise .22s ease}
+#cres{animation:rise .2s ease}
+@media print{header,#nav,main,.palette{display:none!important}#report{display:block!important}}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Menu">☰</button><button class="hb" id="hHome" aria-label="Start screen">⌂</button><div class="title"><b>Relay Test Manager</b><small>Local files only · Version 3.1</small></div>
-<button class="file" id="hOpen">Open</button><button class="file" id="hSave">Save</button><button class="file" id="hXlsx">Excel</button><button class="file" id="hPrint">Print</button><button id="theme" aria-label="Dark mode">◐</button></header>
+<header><button id="hHome" class="brand" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="#f59e0b"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg></button><div class="title"><b>Electrical Test Workstation</b><small>Local files only · Version 5.0</small></div>
+<button id="hFind" aria-label="Quick find"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 .1 0M16 16l5 5"/></svg></button>
+<button id="hMore" aria-label="File menu" aria-haspopup="true" aria-expanded="false">⋮</button>
+<div id="more"><button id="hOpen">Open backup</button><button id="hSave">Save backup</button><button id="hXlsx">Export to Excel</button><button id="hPrint">Print this page</button><button id="theme">Dark / light theme</button><button id="menu" hidden>Menu</button></div></header>
 <nav id="nav"></nav>
 <main id="main"></main>
 <div id="report"></div>
 <script>
 'use strict';
-const VERSION='3.1', SCHEMA=2, KEY='relayTestManager';
+const VERSION='5.0', SCHEMA=3, KEY='relayTestManager';
 const KINDS=['Feeder','Transformer panel','Line','Bus bar','Capacitor bank','Other'];
 const CURVES={DT:null,SI:[0.14,0.02],VI:[13.5,1],EI:[80,2],LTI:[120,1]};
 const TEMPLATES={
@@ -106,7 +167,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>ymd(new Date());
-const fresh=()=>({schema:SCHEMA,meta:{org:'',tester:'',tolP:5,tolT:5,lastBackup:'',changed:'',intervals:{'Feeder':12,'Transformer panel':12,'Line':12,'Bus bar':12,'Capacitor bank':12,'Other':12}},stations:[],equip:[],tests:[],work:[],calcs:[],tasks:[],draft:null});
+const fresh=()=>({schema:SCHEMA,meta:{org:'',tester:'',tolP:5,tolT:5,lastBackup:'',changed:'',logo:'',favs:[],recent:[],seq:{},intervals:{'Feeder':12,'Transformer panel':12,'Line':12,'Bus bar':12,'Capacitor bank':12,'Other':12}},stations:[],equip:[],tests:[],work:[],calcs:[],tasks:[],profiles:[],draft:null});
 /* Future versions: raise SCHEMA and add upgrade steps here, so old data keeps working. */
 function migrate(d){const b=fresh();if(!d||typeof d!=='object')return b;if(d.schema>SCHEMA)throw new Error('This data is from a newer version of the page.');
  const m={...b.meta,...d.meta,intervals:{...b.meta.intervals,...(d.meta||{}).intervals}};return {...b,...d,meta:m,schema:SCHEMA};}
@@ -119,7 +180,7 @@ function save(touch=true){if(temporary)return Promise.resolve(false);if(touch)DB
  .then(()=>true).catch(e=>{alert('NOT SAVED. Storage is full or blocked. Take a backup now. '+(e&&e.message||''));return false});return saveChain;}
 const station=id=>DB.stations.find(s=>s.id===id)||{name:'?'};
 const equip=id=>DB.equip.find(e=>e.id===id);
-const eqLabel=e=>e?`${station(e.stationId).name} / ${e.bay} / ${e.model||'relay'}`:'(deleted)';
+const eqLabel=e=>e?`${station(e.stationId).name} / ${relayName(e)}`:'(deleted)';
 const opts=(list,sel)=>list.map(x=>{const[v,t]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`}).join('');
 const stOpts=sel=>opts([['','Select station'],...[...DB.stations].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>[s.id,s.name])],sel);
 const field=(l,id,val='',type='text',extra='')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${type}" value="${esc(val)}" ${extra}></div>`;
@@ -149,7 +210,7 @@ function due(e){const dates=DB.tests.filter(t=>t.equipId===e.id&&(t.type==='Rout
 const VIEWS={};
 const TABS=['Home','Stations','Test Entry','Trf Study','Reports','Daily Work','Schedule','Tools','Backup'];
 function show(t){tab=t;$('#main').oninput=null;$('#nav').classList.remove('open');$('#nav').innerHTML=TABS.map(x=>`<button data-tab="${x}" class="${x===t?'on':''}">${x}</button>`).join('');VIEWS[t]();}
-$('#nav').onclick=e=>{if(e.target.dataset.tab)show(e.target.dataset.tab)};
+$('#nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)show(b.dataset.tab)};
 
 let stSel='',editEq='';
 VIEWS.Stations=()=>{const eq=DB.equip.filter(e=>!stSel||e.stationId===stSel);const x=equip(editEq)||{};
@@ -183,9 +244,9 @@ function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL
 VIEWS['Test Entry']=()=>{const d=DB.draft||(DB.draft=newDraft());const e=equip(d.equipId);const sid=e?e.stationId:d.stationId||'';
  $('#main').innerHTML=`<div class="card"><h2>Test record</h2><div class="grid">
  <div><label for="tSt">Station</label><select id="tSt">${stOpts(sid)}</select></div>
- <div><label for="tEq">Feeder / relay</label><select id="tEq">${opts([['','Select relay'],...DB.equip.filter(x=>x.stationId===sid).map(x=>[x.id,`${x.bay} / ${x.model}`])],d.equipId)}</select></div>
+ <div><label for="tEq">Feeder / relay</label><select id="tEq">${opts([['','Select relay'],...DB.equip.filter(x=>x.stationId===sid).map(x=>[x.id,relayName(x)])],d.equipId)}</select></div>
  ${field('Test date','date',d.date,'date')}<div><label for="type">Test type</label><select id="type">${opts(['Routine','Commissioning','Fault investigation','Setting change'],d.type)}</select></div>
- ${field('Tested by','tester',d.tester)}${field('Witnessed by','witness',d.witness)}${field('Test kit / serial','kit',d.kit)}</div>
+ ${field('Tested by','tester',d.tester)}${field('Witnessed by','witness',d.witness)}${field('Test kit / serial','kit',d.kit)}${field('Kit calibration date','caldue',d.caldue,'date')}${field('Client / project','project',d.project)}</div>
  ${e?`<p>${esc(`${e.make} ${e.model} | Serial ${e.serial} | CT ${e.ct} | PT ${e.pt}`)}</p>`:''}
  <button class="btn alt" id="copyLast">Copy last settings of this relay</button>
  <div class="grid"><div><label for="tpl">Add a template</label><select id="tpl">${opts([['','Choose'],...Object.keys(TEMPLATES).map(k=>[k,k])])}</select></div></div></div>
@@ -199,7 +260,7 @@ VIEWS['Test Entry']=()=>{const d=DB.draft||(DB.draft=newDraft());const e=equip(d
  <button class="btn alt" id="addRow">+ Row</button><h3>Remarks</h3><textarea id="remarks" aria-label="Remarks">${esc(d.remarks)}</textarea>
  <button class="btn" id="saveTest">Save test record</button><button class="btn alt" id="clearTest">New / clear</button><p>Unfinished entries are kept automatically.</p></div>`;
  const redraw=()=>{save(false);const y=scrollY;show('Test Entry');scrollTo(0,y)};
- ['date','type','tester','witness','kit','remarks'].forEach(k=>$('#'+k).oninput=ev=>{d[k]=ev.target.value;save(false)});
+ ['date','type','tester','witness','kit','caldue','project','remarks'].forEach(k=>$('#'+k).oninput=ev=>{d[k]=ev.target.value;save(false)});
  $('#tSt').onchange=ev=>{d.stationId=ev.target.value;d.equipId='';redraw()};
  $('#tEq').onchange=ev=>{d.equipId=ev.target.value;d.stationId=sid;redraw()};
  $('#rows').addEventListener('input',ev=>{const tr=ev.target.closest('tr'),k=ev.target.dataset.k;if(!k)return;const r=d.rows[tr.dataset.i];r[k]=ev.target.value;
@@ -214,13 +275,13 @@ VIEWS['Test Entry']=()=>{const d=DB.draft||(DB.draft=newDraft());const e=equip(d
  $('#main').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{d.photos.splice(b.dataset.rp,1);redraw()});
  $('#main').querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{d.rows.splice(b.dataset.rr,1);redraw()});
  $('#clearTest').onclick=()=>{if(confirm('Clear this entry?')){DB.draft=newDraft(d.equipId);redraw()}};
- $('#saveTest').onclick=async()=>{if(!equip(d.equipId)||!d.date)return alert('Select a relay and a date.');const rec=JSON.parse(JSON.stringify(d));delete rec.stationId;rec.rows=rec.rows.filter(r=>r.fn||r.set||r.meas);if(!rec.rows.length)return alert('Add at least one setting.');
+ $('#saveTest').onclick=async()=>{if(!equip(d.equipId)||!d.date)return alert('Select a relay and a date.');const rec=JSON.parse(JSON.stringify(d));delete rec.stationId;if(!rec.number)rec.number=reportNo(rec.date);rec.rows=rec.rows.filter(r=>r.fn||r.set||r.meas);if(!rec.rows.length)return alert('Add at least one setting.');
   const i=DB.tests.findIndex(t=>t.id===rec.id);if(i<0)DB.tests.push(rec);else DB.tests[i]=rec;DB.meta.tester=rec.tester;DB.draft=null;if(!await save()){DB.draft=d;return;}const e=equip(rec.equipId);show('Test Entry');
   done('Test record saved',[eqLabel(e),rec.date+' · Result: '+overall(rec)],[['View report',()=>openItem(rec.id)],['Next test'],['Open calendar',()=>{calDay=rec.date;calMonth=rec.date.slice(0,7);show('Calendar')}]])};
 };
 
-function reportHTML(t){const e=equip(t.equipId)||{},s=station(e.stationId);const kv=[['Station',s.name],['Feeder / panel',e.bay],['Relay',`${e.make||''} ${e.model||''}`],['Serial no.',e.serial],['CT / PT ratio',`${e.ct||''} / ${e.pt||''}`],['Test date',t.date],['Test type',t.type],['Test kit',t.kit]];
- return`<section><h2 style="text-align:center">${DB.meta.org?esc(DB.meta.org)+' — ':''}Relay Test Report</h2><table border="1" cellpadding="4" style="width:100%;border-collapse:collapse">${kv.map(x=>`<tr><th align="left">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('')}</table><br>
+function reportHTML(t){const e=equip(t.equipId)||{},s=station(e.stationId);const kv=[['Station',s.name],['Feeder / panel',e.bay],['Report no.',t.number||'—'],['Relay role',e.role||'—'],['Functions',e.func||'—'],['Relay',`${e.make||''} ${e.model||''}`],['Serial no.',e.serial],['CT / PT ratio',`${e.ct||''} / ${e.pt||''}`],['Test date',t.date],['Test type',t.type],['Test kit',t.kit],['Calibration date',t.caldue||'—'],['Client / project',t.project||'—']];
+ return`<section>${logo()}<h2 style="text-align:center">${DB.meta.org?esc(DB.meta.org)+' — ':''}Relay Test Report</h2><table border="1" cellpadding="4" style="width:100%;border-collapse:collapse">${kv.map(x=>`<tr><th align="left">${x[0]}</th><td>${esc(x[1])}</td></tr>`).join('')}</table><br>
  <table border="1" cellpadding="4" style="width:100%;border-collapse:collapse"><tr>${['Function','Set','Measured','Curve','TMS/delay','× Is','Expected s','Measured s','Result'].map(h=>`<th>${h}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${[r.fn,`${r.set} ${r.unit}`,r.meas,r.curve,r.tms,r.curve==='DT'?'':r.mult,r.expT,r.measT,judge(r)].map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>
  <p><b>Overall result: ${overall(t)}</b> (tolerance: pickup ±${esc(DB.meta.tolP)}%, time ±${esc(DB.meta.tolT)}%, min 0.05 s)</p><p><b>Remarks:</b> ${esc(t.remarks).replace(/\n/g,'<br>')}</p>
  <div>${t.photos.map(p=>`<img src="${esc(p)}" width="300" alt="photo">`).join('')}</div><br><br><table style="width:100%"><tr><td>Tested by: ${esc(t.tester)}<br><br>Signature:</td><td>Witnessed by: ${esc(t.witness)}<br><br>Signature:</td></tr></table></section>`;}
@@ -266,7 +327,7 @@ VIEWS.Schedule=()=>{const order={Overdue:0,Due:1,Never:2,OK:3};const list=DB.equ
  <p>12 months is only a starting value. Set intervals and tolerances from your utility's testing schedule and the relay manual.</p></div>
  <div class="card"><h2>Month-wise plan</h2><div class="grid">${field('Start month','ps',planStart,'month')}${field('Number of months','pn',planN,'number','min="1" max="36"')}</div>
  ${table(['Month','Relays','Stations and feeders'],months.map(m=>[m,plan[m].length,plan[m].map(e=>esc(`${station(e.stationId).name}: ${e.bay}`)).join('<br>')]))}</div>
- <div class="card"><h2>Due status</h2><p>Only PASS records of type Routine or Commissioning reset the due date.</p>${table(['Station','Feeder','Last test','Interval','Next due','Status'],list.map(x=>[esc(station(x.e.stationId).name),esc(x.e.bay),esc(x.last),esc(x.months),esc(x.next),`<span class="${x.status}">${x.status==='Never'?'Never tested':x.status==='Due'?'Due soon':x.status}</span>`]))}</div>`;
+ <div class="card"><h2>Due status</h2><p>Only PASS records of type Routine or Commissioning reset the due date.</p>${table(['Station','Feeder','Last test','Interval','Next due','Status'],list.map(x=>[esc(station(x.e.stationId).name),esc(relayName(x.e)),esc(x.last),esc(x.months),esc(x.next),`<span class="${x.status}">${x.status==='Never'?'Never tested':x.status==='Due'?'Due soon':x.status}</span>`]))}</div>`;
  $('#saveIv').onclick=()=>{KINDS.forEach((k,i)=>DB.meta.intervals[k]=Math.max(1,Number(val('iv'+i))||12));['tolP','tolT'].forEach(k=>DB.meta[k]=val(k)===''?5:Math.abs(Number(val(k))));save();show(tab)};
  $('#ps').onchange=e=>{planStart=e.target.value||today().slice(0,7);show(tab)};$('#pn').onchange=e=>{planN=Math.min(36,Math.max(1,parseInt(e.target.value)||12));show(tab)};
 };
@@ -281,8 +342,8 @@ async function makeBackup(pw){const json=JSON.stringify({...DB,meta:{...DB.meta,
  return JSON.stringify({encrypted:1,salt:b64(salt),iv:b64(iv),data:b64(await crypt(pw,salt,iv,new TextEncoder().encode(json),true))});}
 async function readBackup(text,pw){let o=JSON.parse(text);if(o.encrypted){const d=await crypt(pw,unb64(o.salt),unb64(o.iv),unb64(o.data),false);o=JSON.parse(new TextDecoder().decode(d));}
  if(!['stations','equip','tests','work'].every(k=>Array.isArray(o[k])))throw new Error('Not a Relay Test Manager backup.');
- if(o.tests.some(t=>!Array.isArray(t.rows)||!Array.isArray(t.photos)))throw new Error('Backup is damaged.');const m=migrate(o);if(['stations','equip','tests','work','calcs','tasks'].some(k=>!Array.isArray(m[k])||m[k].some(x=>!/^[\w-]+$/.test(x.id))))throw new Error('Backup is damaged.');return m;}
-function merge(other){for(const k of['stations','equip','tests','work','calcs','tasks']){const m=new Map(DB[k].map(x=>[x.id,x]));other[k].forEach(x=>m.set(x.id,x));DB[k]=[...m.values()];}}
+ if(o.tests.some(t=>!Array.isArray(t.rows)||!Array.isArray(t.photos)))throw new Error('Backup is damaged.');const m=migrate(o);if(['stations','equip','tests','work','calcs','tasks','profiles'].some(k=>!Array.isArray(m[k])||m[k].some(x=>!/^[\w-]+$/.test(x.id))))throw new Error('Backup is damaged.');return m;}
+function merge(other){for(const k of['stations','equip','tests','work','calcs','tasks','profiles']){const m=new Map(DB[k].map(x=>[x.id,x]));other[k].forEach(x=>m.set(x.id,x));DB[k]=[...m.values()];}}
 VIEWS.Backup=()=>{$('#main').innerHTML=`<div class="card warn"><b>Your data is stored inside this browser, not inside the HTML file.</b> Clearing browser data erases it. Back up every day to a safe drive.</div>
  <div class="card"><h2>Save a backup</h2><div class="grid">${field('Password (recommended)','p1','','password')}${field('Repeat password','p2','','password')}</div><button class="btn" id="bk">Download backup</button><p>Last backup: ${DB.meta.lastBackup?esc(new Date(DB.meta.lastBackup).toLocaleString()):'never'}. A forgotten password cannot be recovered.</p></div>
  <div class="card"><h2>Restore</h2><input id="rfile" type="file" accept=".json" aria-label="Backup file">${field('Password, if encrypted','p3','','password')}<button class="btn" id="merge">Merge into current data</button><button class="btn red" id="replace">Replace all data</button><p>Merge adds records and overwrites ones with the same ID. It does not carry deletions or settings.</p></div>
@@ -290,7 +351,7 @@ VIEWS.Backup=()=>{$('#main').innerHTML=`<div class="card warn"><b>Your data is s
  $('#bk').onclick=async()=>{const p=$('#p1').value;if(p!==$('#p2').value)return alert('Passwords do not match.');if(!p&&!confirm('Save WITHOUT a password? Anyone who gets the file can read it.'))return;
   try{download(`relay_backup_${today()}.json`,await makeBackup(p),'application/json')}catch(e){return alert('Backup failed: '+e.message)}DB.meta.lastBackup=new Date().toISOString();await save(false);show(tab)};
  const restore=async replace=>{const f=$('#rfile').files[0];if(!f)return alert('Choose a backup file.');try{const o=await readBackup(await f.text(),$('#p3').value);
-   if(!confirm(replace?'Replace ALL current data with this backup?':'Merge this backup?'))return;if(replace)DB=o;else merge(o);await save(!replace);alert('Restored.');show('Home')}catch(e){alert('Could not restore. Check the file and password. '+e.message)}};
+   if(!confirm(replace?'Replace ALL current data with this backup?':'Merge this backup?'))return;if(replace)DB=o;else merge(o);for(const k in toolState)delete toolState[k];editEq='';eqForm=null;await save(!replace);alert('Restored.');show('Home')}catch(e){alert('Could not restore. Check the file and password. '+e.message)}};
  $('#merge').onclick=()=>restore(false);$('#replace').onclick=()=>restore(true);
  $('#saveOrg').onclick=()=>{DB.meta.org=val('org');DB.meta.tester=val('me');save();alert('Saved.')};
 };
@@ -325,7 +386,7 @@ function workbook(sheets){const ns='http://schemas.openxmlformats.org/',h='<?xml
  ['xl/_rels/workbook.xml.rels',`${h}<Relationships xmlns="${ns}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${ns}officeDocument/2006/relationships/worksheet" Target="worksheets/s${i+1}.xml"/>`).join('')}</Relationships>`],
  ...sheets.map(([,rows],i)=>[`xl/worksheets/s${i+1}.xml`,`${h}<worksheet xmlns="${ns}spreadsheetml/2006/main"><sheetData>${rows.map(r=>`<row>${r.map(c=>`<c t="inlineStr"><is><t xml:space="preserve">${xml(c)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`])]);}
 function exportExcel(){const eq=t=>equip(t.equipId)||{};
- const sheets=[['Relays',[['Station','Feeder','Type','Make','Model','Serial','CT','PT','Last test','Next due','Status'],...DB.equip.map(e=>{const d=due(e);return[station(e.stationId).name,e.bay,e.kind,e.make,e.model,e.serial,e.ct,e.pt,d.last,d.next,d.status]})]],
+ const sheets=[['Relays',[['Station','Panel','Type','Make','Model','Serial','CT','PT','Last test','Next due','Status','Role','Functions','Firmware','Protocol','Address','Aux DC','Commissioned','Other information','Own details'],...DB.equip.map(e=>{const d=due(e);return[station(e.stationId).name,e.bay,e.kind,e.make,e.model,e.serial,e.ct,e.pt,d.last,d.next,d.status,e.role,e.func,e.firmware,e.protocol,e.address,e.aux,e.commissioned,e.notes,(e.extra||[]).map(z=>z.k+': '+z.v).join('; ')]})]],
  ['Tests',[['Date','Station','Feeder','Relay','Type','Function','Set','Unit','Measured','Expected s','Measured s','Result','Tested by','Remarks'],...DB.tests.flatMap(t=>t.rows.map(r=>[t.date,station(eq(t).stationId).name,eq(t).bay,eq(t).model,t.type,r.fn,r.set,r.unit,r.meas,r.expT,r.measT,judge(r),t.tester,t.remarks]))]],
  ['Daily work',[['Date','Station','Category','Work','Status'],...DB.work.map(w=>[w.date,w.stationId?station(w.stationId).name:'',w.category,w.work,w.status])]]];
  sheets.push(['Tool records',[['Date','Station','Tool','Equipment','Result','Item','Value'],...DB.calcs.flatMap(c=>c.rows.map(r=>[c.date,sname(c.stationId),c.tool,c.title,c.result,r[0],r[1]]))]]);
@@ -342,10 +403,13 @@ $('#theme').onclick=()=>{const d=!document.body.classList.contains('dark');setTh
 
 /* ================= Version 3 ================= */
 const GROUPS={
- 'Office':[['Daily Work','DW','Log the day\'s work'],['Tasks','TK','Pending jobs and reminders'],['Stations','SS','Stations, feeders, relays'],['Schedule','SC','Routine testing plan']],
- 'Technical':[['Test Entry','TE','Relay test record'],['Trf Study','TR','Single line and settings'],['87T Slope','87T','Characteristic and injection'],['IDMT Curve','51','Trip time and curve'],['CT Ratio Burden','CT','R Y B error and VA'],['Turns Ratio','TTR','Ratio error by phase'],['Vector Group','VG','Dyn1 / Dyn11 voltage check'],['IR and PI','IR','Insulation, PI and DAR'],['CB Test','CB','Timing and contact resistance'],['DC System','DC','Bus balance check'],['Quick Calc','QC','CT and full load current']],
+ 'Office':[['Daily Work','DW','Log the day\'s work'],['Tasks','TK','Pending jobs and reminders'],['Stations','SS','Stations, panels, relays'],['Schedule','SC','Routine testing plan']],
+ 'Transformer':[['Trf Study','TR','Single line and settings'],['Quick Calc','QC','CT and full load current']],
+ 'Testing':[['IR and PI','IR','Insulation, PI and DAR'],['Turns Ratio','TTR','Ratio error by phase'],['Vector Group','VG','Dyn1 / Dyn11 voltage check'],['CT Ratio Burden','CT','R Y B error and VA'],['CB Test','CB','Timing and contact resistance'],['DC System','DC','Bus balance check']],
+ 'Protection':[['Test Entry','TE','Relay test record'],['87T Slope','87T','Characteristic and injection'],['IDMT Curve','51','Trip time and curve']],
+ 'Calculators':[],
  'Saved Data':[['Calendar','CAL','What was done on a date'],['Month Report','MR','Monthly summary'],['Search','FIND','Search all records'],['Reports','RPT','Relay test reports'],['Backup','BK','Backup and restore']]};
-const GCLASS={'Office':'g1','Technical':'g2','Saved Data':'g3'};
+const GCLASS={'Office':'g1','Transformer':'g2','Testing':'g4','Protection':'g5','Calculators':'g6','Saved Data':'g3'};
 const groupOf=t=>Object.keys(GROUPS).find(g=>g===t||GROUPS[g].some(x=>x[0]===t));
 function toast(msg){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}
 function done(title,lines,actions){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box" role="dialog" aria-modal="true"><div class="tick">✓</div><h2>${esc(title)}</h2>${lines.map(l=>`<p>${esc(l)}</p>`).join('')}${actions.map((a,i)=>`<button class="btn${i?' alt':''}" data-a="${i}">${esc(a[0])}</button>`).join('')}</div>`;
@@ -494,7 +558,7 @@ const TOOLS={
 const toolState={};
 /* PASS only when every check that belongs to the sheet was filled in and judged. */
 function resultOf(o){const r=(o.res||[]);if(r.includes(false))return'FAIL';if(!o.res)return'';return r.length>=o.need&&r.every(x=>x===true)?'PASS':'INCOMPLETE';}
-const calcHTML=c=>`<h2>${esc(c.tool)}: ${esc(c.title)}</h2><p>${esc(DB.meta.org)}<br>Station: ${esc(sname(c.stationId))} · Date: ${esc(c.date)} ${c.result?'· Result: <b>'+esc(c.result)+'</b>':''}</p><h3>Results</h3>${table(['Item','Result'],c.rows.map(r=>r.map(esc)))}${c.diagram&&TOOLS[c.tool]?(TOOLS[c.tool].run(c.inputs)||{}).svg||'':''}<h3>Inputs</h3>${table(['Input','Value'],(TOOLS[c.tool]?TOOLS[c.tool].fields:[]).map(f=>[esc(f[1]),esc(c.inputs[f[0]])]))}<p>Calculation and record aid only. Verify against approved criteria.</p><p>Tested by: ${esc(DB.meta.tester)} &nbsp; Signature:</p>`;
+let calcHTML=c=>`<h2>${esc(c.tool)}: ${esc(c.title)}</h2><p>${esc(DB.meta.org)}<br>Station: ${esc(sname(c.stationId))} · Date: ${esc(c.date)} ${c.result?'· Result: <b>'+esc(c.result)+'</b>':''}</p><h3>Results</h3>${table(['Item','Result'],c.rows.map(r=>r.map(esc)))}${c.diagram&&TOOLS[c.tool]?(TOOLS[c.tool].run(c.inputs)||{}).svg||'':''}<h3>Inputs</h3>${table(['Input','Value'],(TOOLS[c.tool]?TOOLS[c.tool].fields:[]).map(f=>[esc(f[1]),esc(c.inputs[f[0]])]))}<p>Calculation and record aid only. Verify against approved criteria.</p><p>Tested by: ${esc(DB.meta.tester)} &nbsp; Signature:</p>`;
 let currentCalc=null;
 Object.keys(TOOLS).forEach(name=>{VIEWS[name]=()=>{const t=TOOLS[name];const st=toolState[name]||(toolState[name]={d:Object.fromEntries(t.fields.map(f=>[f[0],f[2]])),stationId:'',date:today(),title:'',id:''});
  $('#main').innerHTML=`<h1>${name}</h1><div class="card"><div class="grid"><div><label for="c_st">Station</label><select id="c_st">${stOpts(st.stationId)}</select></div>${field('Feeder / equipment ID','c_title',st.title)}${field('Date','c_date',st.date,'date')}</div></div>
@@ -533,6 +597,374 @@ VIEWS.Home=()=>{const h=new Date().getHours(),greet=h<12?'Good morning':h<17?'Go
  wireGo();wireOpen();$('#main').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{calDay=b.dataset.date;calMonth=calDay.slice(0,7);show('Calendar')});};
 
 addEventListener('error',e=>toast('Something went wrong: '+e.message));
+/* ================= Version 4 ================= */
+const ROLES=['Main-1','Main-2','Backup','Differential','REF','Breaker fail','Trip / auxiliary','Voltage / frequency','Other'];
+const EQ_MORE=[['role','Relay role','select'],['func','Protection functions (e.g. 50/51, 87T)'],['firmware','Firmware / software version'],['protocol','Communication protocol'],['address','Relay address / ID'],['aux','Auxiliary DC voltage'],['commissioned','Commissioning date','date'],['notes','Other information','area']];
+
+/* ---------- several relays on one panel ---------- */
+let eqForm=null;
+const extraRow=(x={k:'',v:''})=>`<div class="xrow"><input aria-label="Detail name" placeholder="Detail name" value="${esc(x.k)}"><input aria-label="Value" placeholder="Value" value="${esc(x.v)}"><button class="btn sm red" type="button" data-xdel>✕</button></div>`;
+VIEWS.Stations=()=>{const editing=editEq&&equip(editEq),x=editing||eqForm||{};
+ const eq=DB.equip.filter(e=>!stSel||e.stationId===stSel);const panels=new Map();
+ eq.forEach(e=>{const k=e.stationId+'|'+e.bay.trim().toLowerCase();if(!panels.has(k))panels.set(k,[]);panels.get(k).push(e)});
+ $('#main').innerHTML=`<h1>Stations and panels</h1><div class="card"><h2>Add stations</h2><label for="stBulk">One per line: Name, Code, Voltage</label><textarea id="stBulk"></textarea><button class="btn" id="addSt">Add stations</button></div>
+ <div class="card" id="eqCard"><h2>${editing?'Edit relay':'Add relay to a panel'}</h2><div class="grid"><div><label for="eqSt">Station</label><select id="eqSt">${stOpts(x.stationId||stSel)}</select></div>
+ ${field('Feeder / panel name','bay',x.bay)}<div><label for="kind">Panel type</label><select id="kind">${opts(KINDS,x.kind)}</select></div><div><label for="role">Relay role</label><select id="role">${opts(['',...ROLES].map(r=>[r,r||'Not set']),x.role||'')}</select></div>
+ ${field('Relay make','make',x.make)}${field('Relay model','model',x.model)}${field('Serial no.','serial',x.serial)}${field('CT ratio','ct',x.ct)}${field('PT ratio','pt',x.pt)}</div>
+ <details ${editing?'open':''}><summary>More relay information</summary><div class="grid">${EQ_MORE.slice(1,-1).map(([k,l,t])=>field(l,k,x[k],t||'text')).join('')}${field('Last routine test (before this app)','lastTest',x.lastTest,'date')}${field('Interval months (blank = default)','interval',x.interval,'number','min="1"')}</div>
+ <label for="notes">Other information</label><textarea id="notes">${esc(x.notes)}</textarea><label>Your own details</label><div id="extra">${(x.extra||[]).map(extraRow).join('')}</div><button class="btn alt" type="button" id="xadd">+ Add detail</button></details>
+ <button class="btn" id="saveEq">Save relay</button><button class="btn alt" id="saveMore">Save and add another relay on this panel</button>${editing||eqForm?'<button class="btn alt" id="cancelEq">Cancel</button>':''}</div>
+ <div class="card"><h2>Panels (${panels.size}) · Relays (${eq.length})</h2><div class="grid"><div><label for="stFilter">Station</label><select id="stFilter">${stOpts(stSel)}</select></div>${field('Search panel, relay, serial','find','','search')}</div>${stSel?'<button class="btn alt" id="renSt">Rename station</button><button class="btn red" id="delSt">Delete station</button>':''}
+ <div id="panels">${[...panels.values()].map(list=>`<div class="panel"><div class="phead"><span><b>${esc(list[0].bay)}</b><small>${esc(station(list[0].stationId).name)} · ${esc(list[0].kind)} · ${list.length} relay${list.length>1?'s':''}</small></span><button class="btn sm" data-add="${list[0].id}">+ Relay</button></div>
+ ${list.map(e=>`<div class="relay"><div><b>${esc(e.role||'Relay')}: ${esc(`${e.make} ${e.model}`)}</b><small>Serial ${esc(e.serial||'—')} · CT ${esc(e.ct||'—')} · PT ${esc(e.pt||'—')}${e.func?' · '+esc(e.func):''}</small>${[...EQ_MORE.slice(2,-1).filter(f=>e[f[0]]).map(f=>[f[1],e[f[0]]]),...(e.extra||[]).map(z=>[z.k,z.v]),...(e.notes?[['Note',e.notes]]:[])].map(z=>`<small>${esc(z[0])}: ${esc(z[1])}</small>`).join('')}</div><div class="right"><button class="btn sm" data-test="${e.id}">Test</button><button class="btn sm alt" data-edit="${e.id}">Edit</button><button class="btn sm red" data-del="${e.id}">✕</button></div></div>`).join('')}</div>`).join('')||'<p>No relays yet.</p>'}</div></div>
+ <div class="card"><h2>Bulk add (paste from Excel)</h2><label for="eqBulk">Station, Panel, Type, Make, Model, Serial, CT, PT, Role, Functions</label><textarea id="eqBulk"></textarea><button class="btn alt" id="bulkEq">Import relays</button></div>`;
+ const addStation=(name,code='',kv='')=>{let s=DB.stations.find(s=>s.name.toLowerCase()===name.toLowerCase());if(!s)DB.stations.push(s={id:uid(),name,code,kv});return s};
+ $('#addSt').onclick=()=>{val('stBulk').split('\n').map(parseCSVLine).filter(r=>r[0]).forEach(r=>addStation(...r.slice(0,3)));save();render()};
+ $('#xadd').onclick=()=>$('#extra').insertAdjacentHTML('beforeend',extraRow());
+ $('#extra').onclick=e=>{if(e.target.hasAttribute('data-xdel'))e.target.parentElement.remove()};
+ const read=()=>{const o={id:editing?editing.id:uid(),stationId:val('eqSt'),bay:val('bay'),kind:val('kind')};['make','model','serial','ct','pt','role','func','firmware','protocol','address','aux','commissioned','notes','lastTest','interval'].forEach(k=>o[k]=val(k));
+  o.extra=[...$('#extra').children].map(r=>({k:r.children[0].value.trim(),v:r.children[1].value.trim()})).filter(z=>z.k||z.v);return o};
+ const store=another=>{if(!val('eqSt')||!val('bay'))return toast('Choose a station and enter the panel name.');const o=read();if(editing)Object.assign(editing,o);else DB.equip.push(o);editEq='';stSel=o.stationId;
+  eqForm=another?{stationId:o.stationId,bay:o.bay,kind:o.kind,ct:o.ct,pt:o.pt}:null;save();render();toast('Relay saved on '+o.bay);if(another)$('#eqCard').scrollIntoView()};
+ $('#saveEq').onclick=()=>store(false);$('#saveMore').onclick=()=>store(true);
+ if($('#cancelEq'))$('#cancelEq').onclick=()=>{editEq='';eqForm=null;render()};
+ $('#bulkEq').onclick=()=>{let n=0,skip=0;val('eqBulk').split('\n').filter(l=>l.trim()).forEach(l=>{const[s,bay,kind='',make='',model='',serial='',ct='',pt='',role='',func='']=parseCSVLine(l);if(!s||!bay||s.toLowerCase()==='station'){skip++;return}const st=addStation(s);
+  if(DB.equip.some(e=>e.stationId===st.id&&e.bay===bay&&e.model===model&&e.serial===serial&&(e.role||'')===role&&(e.func||'')===func)){skip++;return}DB.equip.push({id:uid(),stationId:st.id,bay,kind:KINDS.find(k=>k.toLowerCase()===kind.toLowerCase())||'Other',make,model,serial,ct,pt,role,func,extra:[],lastTest:'',interval:''});n++});save();render();toast(`Added ${n}, skipped ${skip}`)};
+ $('#stFilter').onchange=e=>{stSel=e.target.value;render()};
+ if(stSel){$('#renSt').onclick=()=>{const s=station(stSel),n=prompt('Station name',s.name);if(n&&n.trim()){s.name=n.trim();save();render()}};
+  $('#delSt').onclick=()=>{if(DB.equip.some(e=>e.stationId===stSel))return alert('Delete its relays first.');if(confirm('Delete this station?')){DB.stations=DB.stations.filter(s=>s.id!==stSel);stSel='';save();render()}}}
+ $('#find').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.panel').forEach(p=>p.hidden=!p.textContent.toLowerCase().includes(q))};
+ const on=(a,f)=>$('#main').querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>f(b.dataset[a]));
+ on('add',id=>{const e=equip(id);editEq='';eqForm={stationId:e.stationId,bay:e.bay,kind:e.kind,ct:e.ct,pt:e.pt};render();$('#eqCard').scrollIntoView()});
+ on('test',id=>{if(DB.draft&&DB.draft.rows.some(r=>r.meas||r.set)&&!confirm('Discard the unfinished test entry?'))return;DB.draft=newDraft(id);save(false);show('Test Entry')});
+ on('edit',id=>{editEq=id;eqForm=null;render();$('#eqCard').scrollIntoView()});
+ on('del',id=>{if(DB.tests.some(t=>t.equipId===id))return alert('This relay has test records. Delete those in Reports first.');if(confirm('Delete this relay?')){DB.equip=DB.equip.filter(e=>e.id!==id);if(editEq===id)editEq='';save();render()}});};
+const relayName=e=>[e.bay,e.role,e.model||'relay',e.serial].filter(Boolean).join(' / ');
+
+/* ---------- calculation tools ---------- */
+function num2(d,k){const v=String(d[k]??'').trim();return v===''?NaN:Number(v)}
+/* Collects rows plus a working line (formula, substituted values) for each result. */
+function calc(){const rows=[],steps=[],res=[];return{rows,steps,res,
+ s(label,formula,sub,value,unit='',dp=3){const t=typeof value==='number'?`${Number.isFinite(value)?+value.toFixed(dp):'—'} ${unit}`.trim():value;rows.push([label,t]);steps.push([label,formula,sub,t]);return value},
+ check(label,text,ok){res.push(ok);rows.push([label,`${text} ${verdict(ok)||'(no limit set: review)'}`])},
+ out(extra={}){return{rows,steps,...(res.length?{res,need:res.length}:{}),...extra}}}}
+const lim=(v,max)=>Number.isFinite(max)?v<=max+1e-9:null;
+const F=(k,l,o)=>[k,l,'',o];
+function tool(name,group,code,hint,fields,need,run,sample,note){TOOLS[name]={fields,need,run,sample,note};GROUPS[group].push([name,code,hint]);}
+const PH=[['ph','System','Three phase',['Three phase','Single phase']]];
+const kI=d=>d.ph==='Single phase'?1:Math.sqrt(3);
+
+tool('Transformer Rating','Transformer','kVA','Currents, ratio, impedance, fault',[...PH,F('kva','Rating kVA'),F('hv','HV voltage kV'),F('lv','LV voltage kV'),F('z','Impedance %'),F('f','Frequency Hz'),F('vg','Vector group'),F('cool','Cooling')],['kva','hv','lv'],d=>{const c=calc(),S=+d.kva,hv=+d.hv,lv=+d.lv,k=kI(d),K=k>1?'√3 × ':'';
+ const a=c.s('HV rated current',`I = S / (${K}V)`,`${S} / (${K}${hv})`,S/(k*hv),'A'),b=c.s('LV rated current',`I = S / (${K}V)`,`${S} / (${K}${lv})`,S/(k*lv),'A');
+ c.s('Voltage ratio','HV / LV',`${hv} / ${lv}`,hv/lv,': 1',4);c.s('Current ratio (LV : HV)','I LV / I HV',`${b.toFixed(2)} / ${a.toFixed(2)}`,b/a,': 1',4);
+ const z=+d.z;if(z>0){c.s('Impedance seen from HV','Z = z/100 × kV² / MVA',`${z}/100 × ${hv}² / ${S/1000}`,z/100*hv*hv/(S/1000),'Ω');c.s('LV through fault (infinite source)','If = I LV × 100 / z',`${b.toFixed(2)} × 100 / ${z}`,b*100/z/1000,'kA')}return c.out()},
+ {ph:'Three phase',kva:'12500',hv:'110',lv:'11',z:'10',f:'50',vg:'YNd11',cool:'ONAF'});
+
+tool('Regulation','Transformer','REG','Voltage regulation',[F('kva','Rating kVA'),F('pk','Full load copper loss kW'),F('z','Impedance %'),F('load','Load % of rating'),F('pf','Power factor'),['lag','Power factor type','Lagging',['Lagging','Leading']]],['kva','pk','z','load','pf'],d=>{const c=calc(),S=+d.kva,er=100*d.pk/S,z=+d.z,k=d.load/100,pf=+d.pf,sn=Math.sqrt(1-pf*pf),sg=d.lag==='Lagging'?1:-1;
+ if(er>z)return{error:'Copper loss gives a resistance above the impedance %. Check the values.'};const ex=Math.sqrt(z*z-er*er);c.s('Resistive drop %R','εr = Pk / S × 100',`${d.pk} / ${S} × 100`,er,'%');c.s('Reactive drop %X','εx = √(z² − εr²)',`√(${z}² − ${er.toFixed(3)}²)`,ex,'%');
+ const a=er*pf+sg*ex*sn,b=ex*pf-sg*er*sn;c.s('Voltage regulation',`k(εr cosφ ${sg>0?'+':'−'} εx sinφ) + k²(εx cosφ ${sg>0?'−':'+'} εr sinφ)² / 200`,`k=${k}, cosφ=${pf}, sinφ=${sn.toFixed(3)}`,k*a+k*k*b*b/200,'%');return c.out()},{kva:'1000',pk:'10',z:'5',load:'100',pf:'0.8',lag:'Lagging'});
+
+tool('Efficiency','Transformer','η','Losses and efficiency',[F('kva','Rating kVA'),F('p0','Iron (no-load) loss kW'),F('pk','Full load copper loss kW'),F('load','Load % of rating'),F('pf','Power factor')],['kva','p0','pk','load','pf'],d=>{const c=calc(),S=+d.kva,k=d.load/100,pf=+d.pf,P=k*S*pf;
+ const cu=c.s('Copper loss at this load','k² × Pk',`${k}² × ${d.pk}`,k*k*d.pk,'kW');const tot=c.s('Total loss','P0 + k²Pk',`${d.p0} + ${cu.toFixed(3)}`,+d.p0+cu,'kW');c.s('Efficiency','η = kS cosφ / (kS cosφ + losses) × 100',`${P} / (${P} + ${tot.toFixed(3)}) × 100`,100*P/(P+tot),'%');
+ c.s('Load for maximum efficiency','k = √(P0 / Pk)',`√(${d.p0} / ${d.pk})`,100*Math.sqrt(d.p0/d.pk),'% of rating',2);return c.out()},{kva:'1000',p0:'1.5',pk:'10',load:'100',pf:'0.8'});
+
+tool('Transformer Loading','Transformer','LOAD','Loading from measured current',[...PH,F('kva','Rating kVA'),F('v','Measured line voltage V'),F('r','Current R A'),F('y','Current Y A (3 phase)'),F('b','Current B A (3 phase)'),F('max','Maximum loading % (your limit)')],['kva','v','r'],d=>{const c=calc(),one=d.ph==='Single phase',I=one?[+d.r]:['r','y','b'].map(k=>num2(d,k));if(I.some(x=>!(x>=0)))return{error:'Enter all phase currents.'};
+ const avg=I.reduce((a,b)=>a+b)/I.length,S=c.s('Load',`S = ${one?'':'√3 × '}V × I average / 1000`,`${d.v} × ${avg.toFixed(2)}`,kI(d)*d.v*avg/1000,'kVA');const L=c.s('Loading on average current','S / rating × 100',`${S.toFixed(1)} / ${d.kva} × 100`,100*S/d.kva,'%',2);
+ if(!one){const mx=Math.max(...I);c.s('Current unbalance','(max deviation from average) / average × 100',`${I.join(', ')}`,avg?100*Math.max(...I.map(x=>Math.abs(x-avg)))/avg:0,'%',2);c.check('Highest phase loading',`${(100*kI(d)*d.v*mx/1000/d.kva).toFixed(1)} %`,lim(100*kI(d)*d.v*mx/1000/d.kva,num2(d,'max')))}else c.check('Loading limit',`${L.toFixed(1)} %`,lim(L,num2(d,'max')));return c.out()},{ph:'Three phase',kva:'500',v:'415',r:'500',y:'520',b:'480',max:'100'});
+
+tool('Tap Calculator','Transformer','TAP','Tap voltage, ratio and current',[...PH,F('kva','Rating kVA'),F('hv','HV at nominal tap kV'),F('lv','LV voltage kV'),F('nom','Nominal tap number'),F('step','Step % per tap'),F('tap','Selected tap')],['kva','hv','lv','nom','step','tap'],d=>{const c=calc(),m=1+(d.nom-d.tap)*d.step/100;if(!(m>0))return{error:'Tap and step give a voltage of zero or less.'};
+ const v=c.s('HV tap voltage','Vn × (1 + (nominal − tap) × step/100)',`${d.hv} × (1 + (${d.nom} − ${d.tap}) × ${d.step}/100)`,d.hv*m,'kV');c.s('Voltage ratio at tap','V tap / LV',`${v.toFixed(3)} / ${d.lv}`,v/d.lv,': 1',4);c.s('Dyn winding ratio at tap','√3 × V tap / LV',`√3 × ${v.toFixed(3)} / ${d.lv}`,Math.sqrt(3)*v/d.lv,': 1',4);c.s('HV current at rated kVA','S / (k × V tap)',`${d.kva} / (${kI(d).toFixed(3)} × ${v.toFixed(3)})`,d.kva/(kI(d)*v),'A');return c.out()},
+ {ph:'Three phase',kva:'12500',hv:'110',lv:'11',nom:'9',step:'1.25',tap:'1'},'Assumes tap 1 is the highest voltage. Check the rating plate. Reduced-power taps are not modelled.');
+
+tool('Vector Group Info','Transformer','CLK','Meaning of a connection symbol',[F('vg','Vector group (e.g. Dyn11, YNd1, YNyn0)')],['vg'],d=>{const m=d.vg.trim().match(/^(YN|Y|D|ZN|Z)(yn|y|d|zn|z)(\d{1,2})$/);if(!m||+m[3]>11)return{error:'Write it like Dyn11: HV letters in capitals, LV in small letters, clock 0 to 11.'};
+ const c=calc(),n={D:'Delta',Y:'Star',YN:'Star with neutral brought out',Z:'Zigzag',ZN:'Zigzag with neutral brought out'},h=+m[3];c.s('HV winding','First letters',m[1],n[m[1]]);c.s('LV winding','Small letters',m[2],n[m[2].toUpperCase()]);
+ c.s('LV phase displacement','clock number × 30°, LV lagging HV',`${h} × 30°`,h===0?'0° (in phase)':h<=6?`LV lags HV by ${h*30}°`:`LV leads HV by ${360-h*30}°`);return c.out()},{vg:'Dyn11'});
+
+tool('Winding Resistance','Testing','WR','Temperature correction and unbalance',[F('u','Phase U / U-V reading'),F('v','Phase V / V-W reading'),F('w','Phase W / W-U reading'),['unit','Unit','mΩ',['mΩ','Ω','µΩ']],F('tm','Winding temperature °C'),F('tr','Reference temperature °C'),['mat','Material constant','235 (copper)',['235 (copper)','234.5 (copper, IEEE practice)','225 (aluminium)']],F('fu','Factory U (at reference)'),F('fv','Factory V'),F('fw','Factory W'),F('max','Allowed unbalance % (your limit)'),F('dev','Allowed change from factory % (your limit)')],['u','v','w','tm','tr'],d=>{const c=calc(),K=parseFloat(d.mat),f=(K+ +d.tr)/(K+ +d.tm),R=['u','v','w'].map(k=>d[k]*f);
+ c.s('Correction factor','(K + T ref) / (K + T measured)',`(${K} + ${d.tr}) / (${K} + ${d.tm})`,f,'',4);R.forEach((r,i)=>{const p='UVW'[i],raw=d[['u','v','w'][i]];c.s(`${p} corrected`,'R ref = R measured × factor',`${raw} × ${f.toFixed(4)}`,r,d.unit);const fac=num2(d,'f'+'uvw'[i]);if(fac>0){const e=100*(r-fac)/fac;c.check(`${p} change from factory`,`${e.toFixed(2)} %`,lim(Math.abs(e),num2(d,'dev')))}});
+ const avg=(R[0]+R[1]+R[2])/3,un=c.s('Unbalance','(max − min) / average × 100',`(${Math.max(...R).toFixed(3)} − ${Math.min(...R).toFixed(3)}) / ${avg.toFixed(3)} × 100`,100*(Math.max(...R)-Math.min(...R))/avg,'%',2);c.check('Unbalance check',`${un.toFixed(2)} %`,lim(un,num2(d,'max')));return c.out()},
+ {u:'100',v:'101',w:'99.5',unit:'mΩ',tm:'30',tr:'75',mat:'235 (copper)',max:'2'});
+
+tool('Open Circuit Test','Testing','OC','No-load loss and shunt branch',[F('v','Applied line voltage V'),F('i','No-load line current A'),F('p','Total three phase power W'),F('in','Rated current of that side A (optional)'),F('gp','Guaranteed loss W (optional)')],['v','i','p'],d=>{const c=calc(),cos=d.p/(Math.sqrt(3)*d.v*d.i);if(cos>1)return{error:'Power is higher than √3 × V × I. Check readings.'};const Ic=d.i*cos,Im=d.i*Math.sqrt(1-cos*cos),Vp=d.v/Math.sqrt(3);
+ c.s('No-load power factor','cosφ0 = P / (√3 V I)',`${d.p} / (√3 × ${d.v} × ${d.i})`,cos,'',4);c.s('Core loss current','Ic = I0 cosφ0',`${d.i} × ${cos.toFixed(4)}`,Ic,'A');c.s('Magnetising current','Im = I0 sinφ0',`${d.i} × ${Math.sqrt(1-cos*cos).toFixed(4)}`,Im,'A');c.s('Rc per phase (star equivalent)','Vph / Ic',`${Vp.toFixed(2)} / ${Ic.toFixed(4)}`,Vp/Ic,'Ω',1);c.s('Xm per phase (star equivalent)','Vph / Im',`${Vp.toFixed(2)} / ${Im.toFixed(4)}`,Im?Vp/Im:NaN,'Ω',1);
+ if(+d.in>0)c.s('No-load current of rated','I0 / In × 100',`${d.i} / ${d.in} × 100`,100*d.i/d.in,'%',2);if(+d.gp>0)c.check('Loss against guarantee',`${d.p} W`,lim(+d.p,+d.gp));return c.out()},{v:'415',i:'20',p:'1500'},'Use readings at rated voltage and frequency. Three phase only. Meter losses and waveform correction are not applied.');
+
+tool('Short Circuit Test','Testing','SC','Impedance and load loss',[F('kva','Rating kVA'),F('vn','Rated voltage of supplied side V'),F('v','Applied line voltage V'),F('i','Test current A'),F('p','Total three phase power W'),F('zn','Nameplate impedance % (optional)'),F('max','Allowed difference from nameplate, % of value')],['kva','vn','v','i','p'],d=>{const c=calc(),In=d.kva*1000/(Math.sqrt(3)*d.vn),r=In/d.i;
+ c.s('Rated current','In = S / (√3 Vn)',`${d.kva}000 / (√3 × ${d.vn})`,In,'A');const z=c.s('Impedance','z = (Vsc / Vn) × (In / Isc) × 100',`(${d.v}/${d.vn}) × (${In.toFixed(2)}/${d.i}) × 100`,100*d.v/d.vn*r,'%');const Pk=c.s('Load loss at rated current','Pk = Psc × (In / Isc)²',`${d.p} × ${r.toFixed(4)}²`,d.p*r*r,'W',1);const er=c.s('Resistance','εr = Pk / S × 100',`${Pk.toFixed(1)} / ${d.kva*1000} × 100`,Pk/(d.kva*10),'%');
+ if(er>z)return{error:'Resistance is above impedance. Check readings.'};c.s('Reactance','εx = √(z² − εr²)',`√(${z.toFixed(3)}² − ${er.toFixed(3)}²)`,Math.sqrt(z*z-er*er),'%');if(+d.zn>0){const e=100*(z-d.zn)/d.zn;c.check('Difference from nameplate',`${e.toFixed(2)} %`,lim(Math.abs(e),num2(d,'max')))}return c.out()},{kva:'1000',vn:'11000',v:'550',i:'52.49',p:'10000',zn:'5'},'Results are at test temperature. Load loss temperature correction is not applied. Three phase only.');
+
+tool('Magnetic Balance','Testing','MB','Induced voltage balance',[F('uu','U applied: V on U'),F('uv','U applied: V on V'),F('uw','U applied: V on W'),F('vu','V applied: V on U'),F('vv','V applied: V on V'),F('vw','V applied: V on W'),F('wu','W applied: V on U'),F('wv','W applied: V on V'),F('ww','W applied: V on W'),F('max','Allowed sum difference % (your limit)')],['uu','uv','uw','vu','vv','vw','wu','wv','ww'],d=>{const c=calc();['u','v','w'].forEach(p=>{const others=['u','v','w'].filter(q=>q!==p),ap=+d[p+p],sum=+d[p+others[0]]+ +d[p+others[1]],e=c.s(`${p.toUpperCase()} applied: sum difference`,'(applied − sum of other two) / applied × 100',`(${ap} − ${sum}) / ${ap} × 100`,100*(ap-sum)/ap,'%',2);c.check(`${p.toUpperCase()} applied check`,`${e.toFixed(2)} %`,lim(Math.abs(e),num2(d,'max')))});return c.out()},{uu:'230',uv:'150',uw:'78',vu:'115',vv:'230',vw:'113',wu:'80',wv:'148',ww:'230',max:'5'});
+
+tool('Excitation Current','Testing','Iex','Single phase excitation pattern',[F('kv','Test voltage'),F('tap','Tap position'),F('r','Phase U current mA'),F('y','Phase V (middle) current mA'),F('b','Phase W current mA'),F('max','Allowed outer phase difference % (your limit)')],['r','y','b'],d=>{const c=calc(),o=(+d.r+ +d.b)/2,e=c.s('Outer phase difference','|U − W| / average(U, W) × 100',`|${d.r} − ${d.b}| / ${o} × 100`,100*Math.abs(d.r-d.b)/o,'%',2);c.check('Outer phase check',`${e.toFixed(2)} %`,lim(e,num2(d,'max')));c.s('Middle phase pattern','compare V with U and W',`${d.y} vs ${d.r}, ${d.b}`,+d.y<Math.min(d.r,d.b)?'Middle lower than both outers':'Middle not lower: review');return c.out()},{r:'20',y:'13',b:'21',max:'10'},'A lower middle phase is typical of a three-limb core, not of every design. Compare with earlier results at the same voltage and tap.');
+
+tool('Oil BDV','Testing','BDV','Mean of breakdown readings',[F('sample','Sample point'),...[1,2,3,4,5,6].map(i=>F('r'+i,`Reading ${i} kV`)),F('gap','Electrode gap mm'),F('temp','Oil temperature °C'),F('min','Minimum mean kV (your limit)')],['r1','r2','r3','r4','r5','r6'],d=>{const c=calc(),r=[1,2,3,4,5,6].map(i=>+d['r'+i]),m=r.reduce((a,b)=>a+b)/6,sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/5);
+ c.s('Mean breakdown voltage','Σ readings / 6',`(${r.join(' + ')}) / 6`,m,'kV',2);c.s('Standard deviation','√(Σ(x − mean)² / 5)','6 readings',sd,'kV',2);c.s('Variation','s / mean','',m?100*sd/m:NaN,'%',1);c.check('Acceptance',`${m.toFixed(2)} kV`,Number.isFinite(num2(d,'min'))?m>=+d.min:null);return c.out()},{r1:'60',r2:'62',r3:'58',r4:'61',r5:'59',r6:'60',gap:'2.5',min:'50'});
+
+tool('Tan Delta','Testing','tanδ','Dissipation factor and capacitance',[F('item','Item (winding / bushing)'),F('kv','Test voltage kV'),F('df','Measured tan δ %'),F('k','Temperature correction factor (from your table)'),F('cap','Measured capacitance pF'),F('cn','Nameplate capacitance pF'),F('maxdf','Maximum tan δ % (your limit)'),F('maxc','Maximum capacitance change % (your limit)')],['df'],d=>{const c=calc(),k=num2(d,'k'),v=k>0?c.s('tan δ corrected','measured × correction factor',`${d.df} × ${k}`,d.df*k,'%'):c.s('tan δ (not temperature corrected)','measured value',d.df,+d.df,'%');c.check('tan δ check',`${v.toFixed(3)} %`,lim(v,num2(d,'maxdf')));
+ if(+d.cap>0&&+d.cn>0){const e=c.s('Capacitance change','(C − Cn) / Cn × 100',`(${d.cap} − ${d.cn}) / ${d.cn} × 100`,100*(d.cap-d.cn)/d.cn,'%',2);c.check('Capacitance check',`${e.toFixed(2)} %`,lim(Math.abs(e),num2(d,'maxc')))}return c.out()},{df:'0.4',k:'0.9',cap:'1020',cn:'1000',maxdf:'0.5',maxc:'5'});
+
+tool('Checklist','Testing','CHK','Inspection and commissioning',[['type','Report type','Electrical inspection',['Electrical inspection','Transformer commissioning','General electrical test']],['items','One per line: Item, Reading or observation, OK / NOT OK / NA','','area']],['items'],d=>{const c=calc();d.items.split('\n').filter(x=>x.trim()).forEach(l=>{const[item,obs='',st='']=parseCSVLine(l),s=st.trim().toUpperCase();c.res.push(s==='OK'?true:s==='NOT OK'?false:null);if(s==='NA')c.res.pop();c.rows.push([item,`${obs} ${s||'(not marked)'}`.trim()])});return c.out()},{type:'Transformer commissioning',items:'Earthing connections, Tight, OK\nBuchholz alarm and trip, Checked, OK\nSilica gel, Blue, OK'});
+
+tool('Relay OC EF','Protection','50/51','PSM, TMS and operating time',[['elem','Element','Overcurrent',['Overcurrent','Earth fault']],F('ctp','CT primary A'),F('cts','CT secondary A'),F('ps','Pickup setting % of CT secondary'),F('if','Fault current primary A'),['curve','Curve','SI',['SI','VI','EI','LTI','DT']],F('tms','TMS (or delay s for DT)'),F('t','Target time s (optional)')],['ctp','cts','ps','if','tms'],d=>{const c=calc(),pk=d.cts*d.ps/100,is=d.if*d.cts/d.ctp,m=is/pk;
+ c.s('Pickup secondary','CT sec × PS/100',`${d.cts} × ${d.ps}/100`,pk,'A');c.s('Pickup primary','CT primary × PS/100',`${d.ctp} × ${d.ps}/100`,d.ctp*d.ps/100,'A',2);c.s('Relay current','If × CT sec / CT pri',`${d.if} × ${d.cts} / ${d.ctp}`,is,'A');c.s('PSM','relay current / pickup',`${is.toFixed(3)} / ${pk.toFixed(3)}`,m,'',3);
+ const t=idmt(d.curve,+d.tms,m),k=CURVES[d.curve];c.s('Operating time',k?`t = TMS × ${k[0]} / (PSM^${k[1]} − 1)`:'definite time setting',k?`${d.tms} × ${k[0]} / (${m.toFixed(3)}^${k[1]} − 1)`:d.tms,m>1?t:'No trip (at or below pickup)','s');
+ if(+d.t>0&&k&&m>1)c.s('TMS for target time',`TMS = t × (PSM^${k[1]} − 1) / ${k[0]}`,`${d.t} × (${m.toFixed(3)}^${k[1]} − 1) / ${k[0]}`,d.t*(Math.pow(m,k[1])-1)/k[0]);
+ const g=k?TOOLS['IDMT Curve'].run({curve:d.curve,is:pk,tms:d.tms,inj:is}):null;return c.out(g?{svg:g.svg}:{})},{elem:'Overcurrent',ctp:'400',cts:'1',ps:'100',if:'2000',curve:'SI',tms:'0.1',t:'0.5'},'Ideal curve only. Relays may stop the curve at 20 times pickup, add a minimum time, or have tolerances.');
+
+tool('REF High Impedance','Protection','64R','Stabilising voltage and resistor',[F('if','Maximum through fault primary A'),F('ctp','CT primary A'),F('cts','CT secondary A'),F('rct','CT winding resistance Ω'),F('rl','One-way lead resistance Ω'),F('is','Relay setting current A'),F('va','Relay burden VA at setting'),F('vk','CT knee point voltage V')],['if','ctp','cts','rct','rl','is'],d=>{const c=calc(),i=d.if*d.cts/d.ctp,Vs=c.s('Stabilising voltage','Vs = I fault sec × (Rct + 2Rl)',`${i.toFixed(3)} × (${d.rct} + 2 × ${d.rl})`,i*(+d.rct+2*d.rl),'V',2);
+ const R=c.s('Stabilising resistor','Rst = Vs / Is − VA / Is²',`${Vs.toFixed(2)}/${d.is} − ${d.va||0}/${d.is}²`,Vs/d.is-(+d.va||0)/(d.is*d.is),'Ω',1);c.s('Minimum knee point voltage','Vk ≥ 2 × Vs',`2 × ${Vs.toFixed(2)}`,2*Vs,'V',1);if(+d.vk>0)c.check('CT knee point',`${d.vk} V against ${(2*Vs).toFixed(1)} V`,+d.vk>=2*Vs);if(R<0)return{error:'Resistor works out negative. Check setting and burden.'};return c.out()},{if:'6000',ctp:'800',cts:'1',rct:'4',rl:'0.5',is:'0.1',va:'0',vk:'100'},'Classic high impedance method. Non-linear resistor, CT magnetising current and resistor rating are not calculated. Low impedance REF differs.');
+
+tool('CT PT Ratio','Protection','CT/PT','Primary and secondary conversion',[['q','Quantity','Current (CT)',['Current (CT)','Voltage (PT)']],['dir','Convert','Primary to secondary',['Primary to secondary','Secondary to primary']],F('p','Rated primary'),F('s','Rated secondary'),F('x','Value to convert')],['p','s','x'],d=>{const c=calc(),down=d.dir.startsWith('Primary'),u=d.q[0]==='C'?'A':'V';c.s('Ratio','primary / secondary',`${d.p} / ${d.s}`,d.p/d.s,': 1',3);c.s(down?'Secondary value':'Primary value',down?'x × sec / pri':'x × pri / sec',`${d.x} × ${down?d.s+' / '+d.p:d.p+' / '+d.s}`,down?d.x*d.s/d.p:d.x*d.p/d.s,u);return c.out()},{q:'Current (CT)',dir:'Primary to secondary',p:'400',s:'1',x:'320'});
+
+const powerRows=(c,S,pf)=>{c.s('Active power P','S × pf',`${S.toFixed(3)} × ${pf}`,S*pf,'kW');c.s('Reactive power Q','S × √(1 − pf²)',`${S.toFixed(3)} × √(1 − ${pf}²)`,S*Math.sqrt(1-pf*pf),'kVAR')};
+tool('Power Calculator','Calculators','P','Single and three phase power',[...PH,F('v','Voltage V (line)'),F('i','Current A'),F('pf','Power factor')],['v','i','pf'],d=>{const c=calc(),S=c.s('Apparent power S',d.ph==='Single phase'?'V × I / 1000':'√3 × V × I / 1000',`${d.v} × ${d.i}`,kI(d)*d.v*d.i/1000,'kVA');powerRows(c,S,+d.pf);return c.out()},{ph:'Three phase',v:'415',i:'100',pf:'0.8'});
+tool('kW kVA kVAR','Calculators','kW','Convert between power values',[['from','Known value','kW',['kW','kVA','kVAR']],F('x','Value'),F('pf','Power factor')],['x','pf'],d=>{const c=calc(),pf=+d.pf,sn=Math.sqrt(1-pf*pf),den=d.from==='kW'?pf:d.from==='kVAR'?sn:1;if(!den)return{error:'This power factor does not allow that conversion.'};const S=d.x/den;c.s('Apparent power S',d.from==='kW'?'P / pf':d.from==='kVAR'?'Q / sinφ':'given',`${d.x} / ${den.toFixed(3)}`,S,'kVA');powerRows(c,S,pf);return c.out()},{from:'kW',x:'80',pf:'0.8'});
+tool('Power Factor','Calculators','pf','Correction capacitor size',[F('p','Load kW'),F('a','Present power factor'),F('b','Target power factor'),F('v','Line voltage V'),F('f','Frequency Hz')],['p','a','b'],d=>{if(+d.b<=+d.a)return{error:'Target power factor must be higher than the present one.'};const c=calc(),Q=c.s('Capacitor rating','Qc = P (tan φ1 − tan φ2)',`${d.p} × (tan(acos ${d.a}) − tan(acos ${d.b}))`,d.p*(Math.tan(Math.acos(d.a))-Math.tan(Math.acos(d.b))),'kVAR',2);if(+d.v>0&&+d.f>0)c.s('Capacitance per delta branch','C = Qc / (3 × 2πf × V²)',`${Q.toFixed(2)}k / (3 × 2π × ${d.f} × ${d.v}²)`,Q*1000/(3*2*Math.PI*d.f*d.v*d.v)*1e6,'µF',1);return c.out()},{p:'100',a:'0.7',b:'0.95',v:'415',f:'50'});
+const vdrop=d=>{const one=d.ph==='Single phase',k=one?2:Math.sqrt(3),pf=+d.pf;return{k,ks:one?'2':'√3',v:k*d.i*(d.len/1000)*(d.r*pf+ +d.x*Math.sqrt(1-pf*pf))/(+d.run||1)}};
+const CABLE=[...PH,F('v','System voltage V'),F('i','Load current A'),F('len','One-way length m'),F('r','Cable R Ω/km'),F('x','Cable X Ω/km'),F('pf','Power factor'),F('run','Cables in parallel')];
+tool('Voltage Drop','Calculators','VD','Cable voltage drop',[...CABLE,F('max','Allowed drop % (your limit)')],['v','i','len','r','x','pf'],d=>{const c=calc(),q=vdrop(d);c.s('Voltage drop',`${q.ks} × I × L × (R cosφ + X sinφ) / runs`,`${q.ks} × ${d.i} × ${d.len/1000} km × (${d.r}, ${d.x}; pf ${d.pf}) / ${d.run||1}`,q.v,'V',2);const p=c.s('Voltage drop %','ΔV / V × 100',`${q.v.toFixed(2)} / ${d.v} × 100`,100*q.v/d.v,'%',2);c.check('Drop check',`${p.toFixed(2)} %`,lim(p,num2(d,'max')));return c.out()},{ph:'Three phase',v:'415',i:'100',len:'100',r:'0.32',x:'0.08',pf:'0.8',run:'1',max:'5'});
+tool('Load Current','Calculators','I','Cable current from load',[...PH,F('p','Load kW'),F('v','Voltage V'),F('pf','Power factor'),F('eff','Efficiency % (100 if not a motor)')],['p','v','pf','eff'],d=>{const c=calc();c.s('Load current',`I = P / (${d.ph==='Single phase'?'':'√3 '}V pf η)`,`${d.p*1000} / (${kI(d).toFixed(3)} × ${d.v} × ${d.pf} × ${d.eff/100})`,d.p*1000/(kI(d)*d.v*d.pf*d.eff/100),'A',2);return c.out()},{ph:'Three phase',p:'55',v:'415',pf:'0.85',eff:'92'});
+tool('Cable Sizing','Calculators','CAB','Check a chosen cable',[...CABLE,F('amp','Catalogue current rating A (one cable)'),F('der','Total derating factor'),F('max','Allowed drop %'),F('sc','Fault current kA (optional)'),F('t','Fault clearing time s'),F('k','Adiabatic constant k (from cable data)'),F('area','Chosen conductor area mm²')],['v','i','len','r','x','pf','amp','der','max'],d=>{const c=calc(),run=+d.run||1,cap=c.s('Derated capacity','rating × derating × runs',`${d.amp} × ${d.der} × ${run}`,d.amp*d.der*run,'A',1);c.check('Current capacity',`${cap.toFixed(1)} A for ${d.i} A`,cap>=+d.i);const q=vdrop(d),p=c.s('Voltage drop %',`${q.ks} I L (R cosφ + X sinφ) / V × 100`,`${q.v.toFixed(2)} / ${d.v} × 100`,100*q.v/d.v,'%',2);c.check('Voltage drop',`${p.toFixed(2)} %`,p<=+d.max);
+ if(+d.sc>0){if(!(+d.t>0&&+d.k>0&&+d.area>0))return{error:'For the fault check enter time, k and area.'};const need=c.s('Minimum area for fault','S = I √t / k (per cable, full fault current)',`${d.sc*1000} × √${d.t} / ${d.k}`,d.sc*1000*Math.sqrt(d.t)/d.k,'mm²',1);c.check('Fault withstand',`${d.area} mm² against ${need.toFixed(1)} mm²`,+d.area>=need)}return c.out()},{ph:'Three phase',v:'415',i:'100',len:'100',r:'0.32',x:'0.08',pf:'0.8',run:'1',amp:'180',der:'0.8',max:'5'},'Enter ratings, derating, R, X and k from the cable maker or the code you follow. No cable tables are built in.');
+tool('Short Circuit','Calculators','Isc','Fault level through trf and cable',[F('src','Source fault MVA (blank = infinite)'),F('kva','Transformer kVA'),F('z','Transformer impedance %'),F('lv','LV voltage V'),F('len','LV cable length m (optional)'),F('r','Cable R Ω/km'),F('x','Cable X Ω/km')],['kva','z','lv'],d=>{const c=calc(),V=+d.lv,zt=c.s('Transformer impedance','z/100 × V² / S',`${d.z}/100 × ${V}² / ${d.kva*1000}`,d.z/100*V*V/(d.kva*1000),'Ω',6),zs=+d.src>0?c.s('Source impedance at LV','V² / S source',`${V}² / ${d.src}e6`,V*V/(d.src*1e6),'Ω',6):0,L=(+d.len||0)/1000,R=(+d.r||0)*L,X=zt+zs+(+d.x||0)*L,Z=Math.hypot(R,X);
+ c.s('Total impedance','√(R cable² + (Xs + Xt + X cable)²)',`√(${R.toFixed(5)}² + ${X.toFixed(5)}²)`,Z,'Ω',6);c.s('Three phase fault current','If = V / (√3 Z)',`${V} / (√3 × ${Z.toFixed(6)})`,V/(Math.sqrt(3)*Z)/1000,'kA');return c.out()},{kva:'1000',z:'5',lv:'415'},'Treats source and transformer impedance as pure reactance. No voltage factor, motor contribution or DC component.');
+tool('Impedance Frequency','Calculators','XL','Reactance and resonance',[F('f','Frequency Hz'),F('l','Inductance mH'),F('c','Capacitance µF'),F('r','Resistance Ω (optional)')],['f'],d=>{const o=calc(),w=2*Math.PI*d.f,L=+d.l/1000,C=+d.c/1e6;if(!(L>0||C>0))return{error:'Enter inductance or capacitance.'};const xl=L>0?o.s('Inductive reactance','XL = 2πfL',`2π × ${d.f} × ${L}`,w*L,'Ω'):0,xc=C>0?o.s('Capacitive reactance','XC = 1 / (2πfC)',`1 / (2π × ${d.f} × ${C})`,1/(w*C),'Ω'):0;o.s('Series impedance','√(R² + (XL − XC)²)',`√(${+d.r||0}² + (${xl.toFixed(3)} − ${xc.toFixed(3)})²)`,Math.hypot(+d.r||0,xl-xc),'Ω');if(L>0&&C>0)o.s('Resonant frequency','1 / (2π√(LC))','',1/(2*Math.PI*Math.sqrt(L*C)),'Hz',2);return o.out()},{f:'50',l:'100',c:'100',r:'10'});
+tool('R X Z','Calculators','Z','Resistance, reactance, impedance',[['mode','Known','R and X',['R and X','Z and angle']],F('a','R Ω, or Z Ω'),F('b','X Ω, or angle degrees')],['a','b'],d=>{const c=calc();if(d.mode==='R and X'){c.s('Impedance Z','√(R² + X²)',`√(${d.a}² + ${d.b}²)`,Math.hypot(d.a,d.b),'Ω',4);c.s('Angle','atan(X / R)',`atan(${d.b} / ${d.a})`,Math.atan2(d.b,d.a)*180/Math.PI,'°',2)}else{c.s('Resistance R','Z cos θ',`${d.a} × cos ${d.b}°`,d.a*Math.cos(d.b*Math.PI/180),'Ω',4);c.s('Reactance X','Z sin θ',`${d.a} × sin ${d.b}°`,d.a*Math.sin(d.b*Math.PI/180),'Ω',4)}return c.out()},{mode:'R and X',a:'3',b:'4'});
+tool('Star Delta','Calculators','Y-Δ','Resistance network conversion',[['dir','Convert','Delta to star',['Delta to star','Star to delta']],F('a','Rab, or Ra'),F('b','Rbc, or Rb'),F('c','Rca, or Rc')],['a','b','c'],d=>{const o=calc(),a=+d.a,b=+d.b,c=+d.c;if(d.dir==='Delta to star'){const s=a+b+c;[['Ra','Rab × Rca / ΣR',a,c],['Rb','Rab × Rbc / ΣR',a,b],['Rc','Rbc × Rca / ΣR',b,c]].forEach(([n,f,x,y])=>o.s(n,f,`${x} × ${y} / ${s}`,x*y/s,'Ω',4))}else{const p=a*b+b*c+c*a;[['Rab','(ΣRaRb) / Rc',c],['Rbc','(ΣRaRb) / Ra',a],['Rca','(ΣRaRb) / Rb',b]].forEach(([n,f,x])=>o.s(n,f,`${p} / ${x}`,p/x,'Ω',4))}return o.out()},{dir:'Delta to star',a:'30',b:'30',c:'30'});
+
+/* ---------- older tools: blank until you enter values, with formulas shown ---------- */
+const FORMULAS={'Trf Study':'FLA = MVA×1000/(√3 kV). Through fault = FLA×100/(z + MVA/source MVA×100). CT secondary = FLA × CT sec / CT pri. TMS = t(M^a − 1)/k. Pickup and high set = your multipliers.','87T Slope':'Ibias = (|I1|+|I2|)/2. Idiff = |I1 + I2∠angle|. Limit = max(Is1, K1×Ibias) to break point, then slope K2, capped at high set.','IDMT Curve':'t = TMS × k / ((I/Is)^a − 1). SI k=0.14 a=0.02; VI 13.5, 1; EI 80, 2; LTI 120, 1.','CT Ratio Burden':'Error = 100(Kn×Is/Ip − 1). Z = V/I. VA = Z×In².','Turns Ratio':'Expected = HV/LV, × √3 for Dyn winding ratio. Error = (measured − expected)/expected × 100.','Vector Group':'Expected voltages are phasor distances with 1U joined to 2u, LV phase voltage = V applied × LV/HV / √3.','IR and PI':'PI = R(10 min)/R(1 min). DAR = R(60 s)/R(30 s).','CB Test':'Pole spread = longest − shortest time. Each reading compared with your limit.','DC System':'Deviation = (bus − nominal)/nominal × 100. Imbalance = ||V+| − |V−||.','Quick Calc':'Is = Ip × CTs/CTp. FLA = MVA×1000/(√3 kV).'};
+Object.entries({'Trf Study':['mva','hv','lv','z','hp','hs','lp','ls','ocf','eff','th','tl','hsf'],'87T Slope':['is1','k1','x2','k2','hi','inH','inL','i1','i2','ang'],'IDMT Curve':['is','tms','inj'],'CT Ratio Burden':['pr','sr'],'Turns Ratio':['hv','lv'],'Vector Group':['hv','lv','v3'],'IR and PI':[],'CB Test':[],'DC System':['nom','bus'],'Quick Calc':['cp','cs','ip','mva','hv','lv']}).forEach(([n,need])=>{const t=TOOLS[n];t.need=need;t.note=(t.note?t.note+' ':'')+'Formulas: '+FORMULAS[n];
+ t.sample=Object.fromEntries(t.fields.map(f=>[f[0],f[2]]));t.fields=t.fields.map(f=>f[3]?f:[f[0],f[1],'']);});
+Object.assign(TOOLS['Turns Ratio'].sample,{mR:'5.19',mY:'5.2',mB:'5.19'});
+TOOLS['Trf Study'].sample.src='';
+Object.assign(TOOLS['IR and PI'].sample,{kv:'5000',temp:'30',min:'1000',minpi:'1.3','HV-E30':'1500','HV-E60':'2000','HV-E600':'3200'});
+Object.assign(TOOLS['CB Test'].sample,{maxo:'40',maxc:'80',maxr:'100',spread:'3',oR:'32',oY:'33',oB:'32',cR:'60',cY:'61',cB:'60',rR:'40',rY:'42',rB:'41'});
+Object.assign(TOOLS['CT Ratio Burden'].sample,{me:'1',mva:'5',ipR:'400',isR:'0.999',vR:'2',ibR:'1'});
+Object.assign(TOOLS['Vector Group'].sample,{tol:'3',m0:'77',m1:'323'});
+Object.assign(TOOLS['DC System'].sample,{p:'56',n:'54',bus:'110',imb:'10'});
+
+/* Every tool goes through this: clear messages instead of NaN or silent guesses. */
+const ANYSIGN=['tm','tr','temp','i2','ang','b','n','p'],NONNEG=['src','len','x','va','rl','r','y','i1'];
+function evaluate(name,d){const t=TOOLS[name],bad=[],missing=[];
+ for(const[k,l,,o]of t.fields){const v=String(d[k]??'').trim();if((t.need||[]).includes(k)&&v===''){missing.push(l);continue}
+  if(v!==''&&!o&&!['vg','sample','item','cool','tap','kv'].includes(k)){const n=Number(v);if(!Number.isFinite(n))bad.push(`${l}: "${v}" is not a number (use a dot for decimals)`);
+   else if((t.need||[]).includes(k)&&n<=0&&!ANYSIGN.includes(k)&&!NONNEG.includes(k))bad.push(`${l} must be above zero`);else if(n<0&&!['tm','tr','temp','ang','n'].includes(k)&&!(name==='R X Z'&&k==='b'))bad.push(`${l} cannot be negative`)}
+  if(['pf','a','b'].includes(k)&&v!==''&&(name!=='Star Delta'&&name!=='R X Z')&&(k==='pf'||name==='Power Factor')&&!(+v>0&&+v<=1))bad.push(`${l} must be between 0 and 1`)}
+ if(bad.length)return{error:bad.join('. ')};if(missing.length)return{error:'Enter: '+missing.join(', ')};
+ const o=t.run(d);return o||{error:'Check the values: they must be above zero.'};}
+
+const PROFILE_KEYS={kva:p=>p.kva,mva:p=>p.kva?+p.kva/1000:'',hv:p=>p.hv,lv:p=>p.lv,z:p=>p.z,vg:p=>p.vg,f:p=>p.f,cool:p=>p.cool};
+const META_FIELDS=[['client','Client / owner'],['project','Project'],['equip','Equipment ID and specification'],['instrument','Test instrument'],['iserial','Instrument serial'],['caldue','Calibration date / due','date'],['obs','Observations'],['remarks','Remarks']];
+function reportNo(date){const y=(date||today()).slice(0,4);DB.meta.seq=DB.meta.seq||{};DB.meta.seq[y]=(DB.meta.seq[y]||0)+1;return`RPT-${y}-${String(DB.meta.seq[y]).padStart(4,'0')}`}
+const logo=()=>/^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(DB.meta.logo||'')?`<img src="${DB.meta.logo}" alt="logo" style="max-height:60px;float:right">`:'';
+const stepTable=s=>table(['Quantity','Formula','With your values','Result'],s.map(r=>r.map(esc)));
+calcHTML=c=>{const t=TOOLS[c.tool],o=t?evaluate(c.tool,c.inputs):null,m=c.info||{};return`${logo()}<h2>${esc(DB.meta.org||'')}</h2><h2>${esc(c.tool)} report ${esc(c.number||'(not saved)')}</h2>${table(['Detail','Value'],[['Station',sname(c.stationId)],['Feeder / equipment',c.title],['Test date',c.date],['Status',c.result||'—'],...META_FIELDS.filter(f=>m[f[0]]).map(f=>[f[1],m[f[0]]])].map(r=>r.map(esc)))}
+ <h3>Inputs</h3>${table(['Input','Value'],(t?t.fields:[]).filter(f=>String(c.inputs[f[0]]??'')!=='').map(f=>[esc(f[1]),esc(c.inputs[f[0]]).replace(/\n/g,'<br>')]))}<h3>Results</h3>${table(['Item','Result'],c.rows.map(r=>r.map(esc)))}${o&&o.svg?o.svg:''}${o&&o.steps&&o.steps.length?'<h3>Working</h3>'+stepTable(o.steps):''}${t&&t.note?`<p>${esc(t.note)}</p>`:''}<p>Check against approved criteria before use.</p><br><p>Engineer: ${esc(DB.meta.tester)} &nbsp;&nbsp;&nbsp; Signature: ________________</p>`};
+const baseResult=resultOf;
+resultOf=o=>o.res&&o.res.length&&o.res.every(x=>x==null)?'REVIEW':baseResult(o);
+
+function toolView(name){const t=TOOLS[name];const st=toolState[name]||(toolState[name]={d:Object.fromEntries(t.fields.map(f=>[f[0],f[2]])),stationId:'',date:today(),title:'',id:'',info:{}});st.info=st.info||{};
+ const fav=DB.meta.favs.includes(name);
+ const input=([k,l,,o])=>o==='area'?`<div class="full"><label for="f_${k}">${l}</label><textarea id="f_${k}">${esc(st.d[k])}</textarea></div>`:o?`<div><label for="f_${k}">${l}</label><select id="f_${k}">${opts(o,st.d[k])}</select></div>`:field(l,'f_'+k,st.d[k],'text');
+ const profiles=t.fields.some(f=>['hv','kva','mva'].includes(f[0]));
+ $('#main').innerHTML=`<h1>${name} <button class="star${fav?' on':''}" id="fav" aria-pressed="${fav}" aria-label="Favourite">★</button></h1><div class="card"><div class="grid"><div><label for="c_st">Station</label><select id="c_st">${stOpts(st.stationId)}</select></div>${field('Feeder / equipment ID','c_title',st.title)}${field('Date','c_date',st.date,'date')}</div>
+ <details><summary>Report details: client, instrument, remarks</summary><div class="grid">${META_FIELDS.map(([k,l,ty])=>field(l,'m_'+k,st.info[k],ty||'text')).join('')}</div></details></div>
+ <div class="cols"><div class="card"><h2>Input</h2>${profiles&&DB.profiles.length?`<label for="prof">Fill from a saved transformer</label><select id="prof">${opts([['','Choose'],...DB.profiles.map(p=>[p.id,p.name])])}</select>`:''}<div class="grid">${t.fields.map(input).join('')}</div>
+ <button class="btn alt" id="cSample">Load sample values</button><button class="btn alt" id="cClear">Clear inputs</button>${t.note?`<p class="note">${t.note}</p>`:''}</div>
+ <div class="card"><h2>Result <span id="badge"></span></h2><div id="cres" aria-live="polite"></div></div></div>
+ <button class="btn" id="cSave">Save record</button><button class="btn alt" id="cCopy">Copy results</button><button class="btn alt" id="cPrint">Print / PDF</button><button class="btn alt" id="cWord">Word</button><button class="btn alt" id="cNew">New</button>`;
+ const run=()=>{st.title=$('#c_title').value;st.stationId=$('#c_st').value;st.date=$('#c_date').value;t.fields.forEach(f=>st.d[f[0]]=$('#f_'+f[0]).value.trim());META_FIELDS.forEach(f=>st.info[f[0]]=$('#m_'+f[0]).value);
+  const o=evaluate(name,st.d),ok=!o.error&&o.rows.length,res=ok?resultOf(o):'';$('#badge').innerHTML=res?`<span class="badge ${res}">${res}</span>`:'';
+  $('#cres').innerHTML=o.error?`<p class="err">${esc(o.error)}</p>`:(o.svg?`<div class="scroll diagram">${o.svg}</div>`:'')+table(['Item','Result'],o.rows.map(r=>r.map(esc)))+(o.steps&&o.steps.length?`<details><summary>Show formulas and working</summary><div class="scroll">${stepTable(o.steps)}</div></details>`:'');
+  const old=DB.calcs.find(x=>x.id===st.id);currentCalc=ok?{id:st.id||uid(),number:old?old.number||'':'',tool:name,title:st.title,stationId:st.stationId,date:st.date,inputs:{...st.d},info:{...st.info},rows:o.rows,result:res,diagram:!!o.svg}:null;};
+ const adapt=()=>{if(!t.adapt)return;const a=t.adapt({...st.d,relay:$('#f_relay').value});t.fields.forEach(([k])=>{const el=$('#f_'+k);if(!el)return;const box=el.parentElement;box.hidden=a.hide.includes(k);if(a.labels[k])box.querySelector('label').textContent=a.labels[k]})};
+ $('#main').querySelectorAll('input,select,textarea').forEach(el=>el.oninput=()=>{adapt();run()});adapt();run();
+ if($('#prof'))$('#prof').onchange=e=>{const p=DB.profiles.find(x=>x.id===e.target.value);if(!p)return;t.fields.forEach(([k])=>{if(PROFILE_KEYS[k]){const v=PROFILE_KEYS[k](p);if(v!==''&&v!=null)$('#f_'+k).value=v}});if(!$('#c_title').value)$('#c_title').value=p.name;run()};
+ $('#fav').onclick=()=>{DB.meta.favs=fav?DB.meta.favs.filter(x=>x!==name):[...DB.meta.favs,name];save();render()};
+ $('#cSample').onclick=()=>{Object.assign(st.d,t.sample);render();toast('Sample values only. Replace with real data.')};
+ $('#cClear').onclick=()=>{st.d=Object.fromEntries(t.fields.map(f=>[f[0],f[2]]));render()};
+ $('#cSave').onclick=async()=>{if(!currentCalc||!st.date)return toast('Complete the inputs and date first.');const c=JSON.parse(JSON.stringify(currentCalc)),i=DB.calcs.findIndex(x=>x.id===c.id);if(!c.number)c.number=reportNo(c.date);if(i<0)DB.calcs.push(c);else DB.calcs[i]=c;st.id=c.id;if(!await save())return;run();
+  done('Record saved',[`${c.number} · ${name} ${c.title}`,`${sname(c.stationId)} ${c.date} ${c.result}`],[['View report',()=>openItem(c.id)],['Keep editing'],['New record',()=>{delete toolState[name];render()}]])};
+ $('#cCopy').onclick=()=>{if(!currentCalc)return;const text=[name,...currentCalc.rows.map(r=>r.join(': '))].join('\n');const old=()=>{const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?'Copied':'Copy is blocked here')};
+  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>toast('Copied'),old):old()};
+ $('#cPrint').onclick=()=>currentCalc&&printHTML(calcHTML(currentCalc));
+ $('#cWord').onclick=()=>currentCalc&&download(`${currentCalc.number||name.replace(/\W+/g,'_')}.doc`,`<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%}td,th{border:1px solid #888;padding:4px}</style></head><body>${calcHTML({...currentCalc,diagram:false}).replace(/<svg[\s\S]*?<\/svg>/g,'')}</body></html>`,'application/msword');
+ $('#cNew').onclick=()=>{delete toolState[name];render()};}
+Object.keys(TOOLS).forEach(n=>VIEWS[n]=()=>toolView(n));
+
+/* ---------- saved transformers ---------- */
+GROUPS.Transformer.unshift(['Profiles','ID','Saved transformer nameplates']);
+const PROF=[['name','Name / ID'],['kva','Rating kVA'],['hv','HV kV'],['lv','LV kV'],['z','Impedance %'],['vg','Vector group'],['f','Frequency Hz'],['cool','Cooling'],['serial','Serial no.'],['make','Make'],['year','Year']];
+let pEdit='';
+VIEWS.Profiles=()=>{const x=DB.profiles.find(p=>p.id===pEdit)||{};$('#main').innerHTML=`<h1>Transformer profiles</h1><div class="card"><div class="grid">${PROF.map(([k,l])=>field(l,'p_'+k,x[k])).join('')}</div><button class="btn" id="psave">Save transformer</button>${x.id?'<button class="btn alt" id="pcancel">Cancel</button>':''}</div>
+ <div class="card">${table(['Name','Rating','Voltage','Group',''],DB.profiles.map(p=>[esc(p.name),esc(p.kva)+' kVA',esc(`${p.hv}/${p.lv} kV`),esc(p.vg),`<button class="btn sm alt" data-e="${p.id}">Edit</button> <button class="btn sm red" data-d="${p.id}">✕</button>`]))}<p class="note">Saved transformers appear in the "Fill from" list on transformer tools.</p></div>`;
+ $('#psave').onclick=()=>{if(!val('p_name'))return toast('Enter a name.');const bad=['kva','hv','lv','z','f'].filter(k=>val('p_'+k)&&!(Number(val('p_'+k))>0));if(bad.length)return toast('Ratings, voltages, impedance and frequency must be numbers above zero.');const o={id:x.id||uid()};PROF.forEach(([k])=>o[k]=val('p_'+k));const i=DB.profiles.findIndex(p=>p.id===o.id);if(i<0)DB.profiles.push(o);else DB.profiles[i]=o;pEdit='';save();render();toast('Transformer saved')};
+ if(x.id)$('#pcancel').onclick=()=>{pEdit='';render()};
+ $('#main').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{pEdit=b.dataset.e;render();scrollTo(0,0)});
+ $('#main').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Delete this transformer?')){DB.profiles=DB.profiles.filter(p=>p.id!==b.dataset.d);save();render()}});};
+
+/* ---------- navigation, search, favourites ---------- */
+const SUB=['Transformer','Testing','Protection','Calculators'];
+const allTools=()=>SUB.flatMap(g=>GROUPS[g]);
+VIEWS.Technical=()=>{$('#main').innerHTML=`<h1>Technical</h1>${field('Find a tool','tsearch','','search')}<div id="thits"></div><div id="tall">${SUB.map(g=>`<h2 style="margin-top:16px">${g}</h2>${tiles(g)}`).join('')}</div>`;wireGo();wireSearch('#tsearch','#thits','#tall');};
+function wireSearch(inp,out,hide){$(inp).oninput=e=>{const q=e.target.value.trim().toLowerCase(),all=Object.values(GROUPS).flat(),hits=q?all.filter(x=>x.join(' ').toLowerCase().includes(q)):[];$(out).innerHTML=q?`<div class="chips">${hits.map(x=>`<button data-go="${x[0]}">${x[0]}</button>`).join('')||'<span class="note">No tool found.</span>'}</div>`:'';if(hide)$(hide).hidden=!!q;wireGo()};}
+const oldHome=VIEWS.Home;
+VIEWS.Home=()=>{oldHome();const chips=l=>l.map(n=>`<button data-go="${esc(n)}">${esc(n)}</button>`).join('');const known=n=>VIEWS[n];
+ $('#main .hero').insertAdjacentHTML('afterend',`<div class="card">${field('Find a tool','hsearch','','search')}<div id="hhits"></div>${DB.meta.favs.length?`<h3>Favourites</h3><div class="chips">${chips(DB.meta.favs.filter(known))}</div>`:''}${DB.meta.recent.length?`<h3>Recently used</h3><div class="chips">${chips(DB.meta.recent.filter(known))}</div>`:''}</div>`);wireGo();wireSearch('#hsearch','#hhits');};
+const baseShow=show;
+show=t=>{if(allTools().some(x=>x[0]===t)){DB.meta.recent=[t,...DB.meta.recent.filter(x=>x!==t)].slice(0,6);save(false)}baseShow(t)};
+$('#menu').onclick=()=>{if(matchMedia('(max-width:760px)').matches)$('#nav').classList.toggle('open');else document.body.classList.toggle('mini')};
+
+/* ---------- settings: logo, client, project ---------- */
+const oldBackup=VIEWS.Backup;
+VIEWS.Backup=()=>{oldBackup();$('#main').insertAdjacentHTML('beforeend',`<div class="card"><h2>Report logo</h2>${logo()}<input type="file" id="logoF" accept="image/png,image/jpeg" aria-label="Company logo"><button class="btn red" id="logoX">Remove logo</button><p class="note">Added to tool and relay test reports. Backups include it.</p></div>`);
+ $('#logoF').onchange=async e=>{try{DB.meta.logo=await shrink(e.target.files[0]);save();render();toast('Logo saved')}catch(err){toast(err.message)}};$('#logoX').onclick=()=>{DB.meta.logo='';save();render()};};
+
+/* ================= Version 5 ================= */
+/* ---------- IEEE C37.112 curves: [A, p, B] ---------- */
+Object.assign(CURVES,{'IEEE MI':[0.0515,0.02,0.114],'IEEE VI':[19.61,2,0.491],'IEEE EI':[28.2,2,0.1217]});
+idmt=function(curve,tms,m){const c=CURVES[curve];if(!(tms>=0))return null;if(!c)return tms;if(!(m>1))return null;return tms*(c[0]/(Math.pow(m,c[1])-1)+(c[2]||0));};
+const IEC=['SI','VI','EI','LTI'],ALLC=[...IEC,'IEEE MI','IEEE VI','IEEE EI'];
+const setOpts=(tool,key,list)=>{const f=TOOLS[tool].fields.find(x=>x[0]===key);if(f)f[3]=list};
+setOpts('IDMT Curve','curve',ALLC);setOpts('Relay OC EF','curve',[...ALLC,'DT']);
+TOOLS['IDMT Curve'].note='IEC: t = TMS × k / (M^a − 1). IEEE C37.112: t = TD × (A / (M^p − 1) + B). Check that your relay uses the same constants and TMS / time dial convention.';
+TOOLS['Relay OC EF'].run=d=>{const c=calc(),pk=d.cts*d.ps/100,is=d.if*d.cts/d.ctp,m=is/pk,k=CURVES[d.curve];
+ c.s('Pickup secondary','CT sec × PS/100',`${d.cts} × ${d.ps}/100`,pk,'A');c.s('Pickup primary','CT primary × PS/100',`${d.ctp} × ${d.ps}/100`,d.ctp*d.ps/100,'A',2);c.s('Relay current','If × CT sec / CT pri',`${d.if} × ${d.cts} / ${d.ctp}`,is,'A');c.s('PSM','relay current / pickup',`${is.toFixed(3)} / ${pk.toFixed(3)}`,m);
+ const unit=k?k[0]/(Math.pow(m,k[1])-1)+(k[2]||0):0,formula=k?(k[2]?`t = TD × (${k[0]} / (PSM^${k[1]} − 1) + ${k[2]})`:`t = TMS × ${k[0]} / (PSM^${k[1]} − 1)`):'definite time setting';
+ c.s('Operating time',formula,k?`TMS ${d.tms}, PSM ${m.toFixed(3)}`:d.tms,m>1?idmt(d.curve,+d.tms,m):'No trip (at or below pickup)','s');
+ if(+d.t>0&&k&&m>1)c.s('TMS for target time','TMS = target time / time at TMS 1',`${d.t} / ${unit.toFixed(4)}`,d.t/unit);
+ const g=k?TOOLS['IDMT Curve'].run({curve:d.curve,is:pk,tms:d.tms,inj:is}):null;return c.out(g?{svg:g.svg}:{})};
+
+/* ---------- differential models, as each maker defines them ---------- */
+const sum2=a=>(a[0]+a[1])/2;
+const DIFF={
+'MiCOM P642 / P643 / P645 (transformer)':{bias:'(|I1| + |I2|) / 2',f:sum2,pair:(b,d)=>[b+d/2,b-d/2],text:'Limit = higher of Is1 and K1×Ibias up to Is2; above: K1×Is2 + K2×(Ibias − Is2)',lim:(s,b)=>b<=s.x2?Math.max(s.is1,s.k1*b):Math.max(s.is1,s.k1*s.x2)+s.k2*(b-s.x2),labels:{is1:'Is1 (pu)',k1:'K1 (0.3 = 30%)',x2:'Is2 (pu)',k2:'K2',hi:'Is-HS (pu)'}},
+'MiCOM P543 / P544 / P545 / P546 (line)':{bias:'(|I1| + |I2|) / 2',f:sum2,pair:(b,d)=>[b+d/2,b-d/2],text:'Ibias ≤ Is2: k1×Ibias + Is1. Above: k2×Ibias − (k2 − k1)×Is2 + Is1',lim:(s,b)=>b<=s.x2?s.k1*b+s.is1:s.k2*b-(s.k2-s.k1)*s.x2+s.is1,labels:{is1:'Is1 (× In)',k1:'k1 (0.3 = 30%)',x2:'Is2 (× In)',k2:'k2',hi:'High set (× In)'}},
+'ABB RET650 / RET670 / RED650 / RED670':{bias:'highest of |I1|, |I2|',f:a=>Math.max(...a),pair:(b,d)=>[b,b-d],extra:'e1',text:'IdMin to EndSection1, then SlopeSection2 to EndSection2, then SlopeSection3',lim:(s,b)=>b<=s.e1?s.is1:b<=s.x2?s.is1+s.k1*(b-s.e1):s.is1+s.k1*(s.x2-s.e1)+s.k2*(b-s.x2),labels:{is1:'IdMin (× IBase)',e1:'EndSection1 (× IBase)',k1:'SlopeSection2 (0.4 = 40%)',x2:'EndSection2 (× IBase)',k2:'SlopeSection3 (0.8 = 80%)',hi:'Unrestrained limit (× IBase)'}},
+'Siemens 7UT6x':{bias:'|I1| + |I2| (not halved)',f:a=>a[0]+a[1],pair:(b,d)=>[(b+d)/2,(b-d)/2],extra:'e1',text:'Limit = highest of IDiff>, SLOPE1×(Istab − BP1) and SLOPE2×(Istab − BP2)',lim:(s,b)=>Math.max(s.is1,s.k1*(b-s.e1),s.k2*(b-s.x2)),labels:{is1:'IDiff> (I/InO)',e1:'BASE POINT 1',k1:'SLOPE 1',x2:'BASE POINT 2',k2:'SLOPE 2',hi:'IDiff>> (I/InO)'}},
+'SEL-387':{bias:'(|I1| + |I2|) / 2',f:sum2,pair:(b,d)=>[b+d/2,b-d/2],text:'Up to IRS1: higher of O87P and SLP1×IRT; above: SLP1×IRS1 + SLP2×(IRT − IRS1)',lim:(s,b)=>Math.max(s.is1,b<=s.x2?s.k1*b:s.k1*s.x2+s.k2*(b-s.x2)),labels:{is1:'O87P (× TAP)',k1:'SLP1 (0.25 = 25%)',x2:'IRS1 (× TAP)',k2:'SLP2',hi:'U87P (× TAP)'}}};
+const DKEYS=Object.keys(DIFF);
+const dt=TOOLS['87T Slope'];
+dt.fields=[['relay','Relay',DKEYS[0],DKEYS],['is1','Is1',''],['e1','EndSection1',''],['k1','Slope 1',''],['x2','Break point',''],['k2','Slope 2',''],['hi','High set',''],...dt.fields.filter(f=>['inH','inL','i1','i2','ang'].includes(f[0]))];
+dt.need=['is1','k1','x2','k2','hi','inH','inL','i1','i2','ang'];
+dt.adapt=d=>{const m=DIFF[d.relay]||DIFF[DKEYS[0]];return{labels:m.labels,hide:m.extra?[]:['e1']}};
+dt.note='Each relay model uses its own bias and slope definition, shown in the working. Confirm against the manual for your firmware. Harmonic blocking, vector group, zero sequence and CT ratio correction are not modelled.';
+dt.run=d=>{const m=DIFF[d.relay]||DIFF[DKEYS[0]],n=k=>Number(d[k]),s={is1:n('is1'),k1:n('k1'),x2:n('x2'),k2:n('k2'),hi:n('hi'),e1:n('e1')||0};
+ if(!['is1','k1','x2','k2','hi','inH','inL'].every(k=>n(k)>0))return null;if(d.relay&&d.relay.startsWith('ABB')&&!(s.e1>0&&s.e1<s.x2))return{error:'Enter EndSection1, below EndSection2.'};
+ const c=calc(),a=n('ang')*Math.PI/180,i1=Math.abs(n('i1')),i2=Math.abs(n('i2')),id=Math.hypot(i1+i2*Math.cos(a),i2*Math.sin(a)),ib=m.f([i1,i2]),lim=b=>Math.min(s.hi,m.lim(s,b)),L=lim(ib);
+ c.s('Test point bias','Ibias = '+m.bias,`I1 = ${i1}, I2 = ${i2}`,ib,'pu');c.s('Test point differential','|I1 + I2∠angle|',`${i1}, ${i2}∠${d.ang}°`,id,'pu');c.s('Limit at this bias',m.text,`Ibias = ${ib.toFixed(3)}`,L,'pu');c.s('Expected relay action','operate if Idiff > limit',`${id.toFixed(3)} vs ${L.toFixed(3)}`,id>L+1e-9?'OPERATE':'RESTRAIN');
+ [0,.5,1,1.5,2,3,4,6,8].forEach(b=>{const l=lim(b),[p,q]=m.pair(b,l);c.rows.push([`Boundary at bias ${b} pu`,q<0?`diff ${l.toFixed(2)} pu (use single side test)`:`diff ${l.toFixed(2)} pu: HV ${(p*n('inH')).toFixed(3)} A, LV ${(q*n('inL')).toFixed(3)} A at 180°`])});
+ const xm=Math.max(6,Math.ceil(Math.min(ib,50)*1.2),Math.ceil(s.x2*1.5)),ym=Math.max(lim(xm)*1.3,id*1.1,1),X=v=>50+v/xm*560,Y=v=>280-Math.min(v,ym)/ym*250,line=Array.from({length:241},(_,i)=>{const b=i*xm/240;return`${X(b).toFixed(1)},${Y(lim(b)).toFixed(1)}`}).join(' ');
+ let g=`<polygon points="50,30 ${line} 610,30" fill="#fde8e8"/><polygon points="50,280 ${line} 610,280" fill="#dcf5ec"/><polyline points="${line}" fill="none" stroke="#dc2626" stroke-width="2.5"/>`+ln(50,280,620,280)+ln(50,20,50,280);
+ for(let i=0;i<=xm;i+=Math.max(1,Math.round(xm/8)))g+=tx(X(i),296,i);for(let i=0;i<=4;i++)g+=tx(44,Y(ym*i/4)+4,(ym*i/4).toFixed(1),'end');g+=circ(X(ib),Y(id),5,'#1d4ed8','#1d4ed8')+tx(615,312,'Bias: '+m.bias,'end')+tx(56,18,'Idiff pu','start')+tx(70,50,'OPERATE','start','#b42318')+tx(600,270,'RESTRAIN','end','#067647');
+ return c.out({svg:svg(640,320,g,'Differential characteristic')})};
+Object.assign(dt.sample,{relay:DKEYS[0],is1:'0.2',k1:'0.3',x2:'1',k2:'0.8',hi:'10',e1:'1.25'});
+
+tool('Distance Reach','Protection','21','Zone reach in secondary ohms',[F('z','Protected line impedance primary Ω'),F('ang','Line angle degrees'),F('ctp','CT primary A'),F('cts','CT secondary A'),F('vtp','VT primary kV'),F('vts','VT secondary V'),F('z1','Zone 1 reach % of line'),F('z2','Zone 2 reach % of line'),F('z3','Zone 3 reach % of line')],['z','ctp','cts','vtp','vts','z1'],d=>{const c=calc(),ctr=d.ctp/d.cts,vtr=d.vtp*1000/d.vts,zs=c.s('Line impedance secondary','Zsec = Zpri × CT ratio / VT ratio',`${d.z} × ${ctr} / ${vtr.toFixed(2)}`,d.z*ctr/vtr,'Ω',4);
+ ['z1','z2','z3'].forEach((k,i)=>{if(+d[k]>0)c.s(`Zone ${i+1} reach`,'Zsec × reach %',`${zs.toFixed(4)} × ${d[k]}%${d.ang?' at '+d.ang+'°':''}`,zs*d[k]/100,'Ω',4)});return c.out()},{z:'12',ang:'75',ctp:'800',cts:'1',vtp:'110',vts:'110',z1:'80',z2:'120',z3:'200'},'General impedance conversion for any distance relay (P44x, REL650, 7SA and others). Residual compensation, resistive reach and load encroachment are not calculated.');
+VIEWS['Distance Reach']=()=>toolView('Distance Reach');
+
+/* ---------- relay library ---------- */
+const LIB={'MiCOM (Schneider / GE)':{'P12x overcurrent':['P122','P123','P127'],'P14x feeder':['P141','P142','P143','P145'],'P34x generator':['P341','P342','P343','P345'],'P44x distance':['P441','P442','P444'],'P54x line differential':['P543','P544','P545','P546'],'P64x transformer':['P642','P643','P645'],'P74x busbar':['P741','P742','P743']},
+ 'ABB (Hitachi Energy)':{'615 series':['REF615','RET615','RED615','REM615'],'620 / 630 series':['REF620','REF630','RET620','RET630'],'650 series':['REL650','RET650','RED650','REC650','REB650'],'670 series':['REL670','RET670','RED670','REC670','REB670']},
+ 'Siemens':{'7SJ overcurrent':['7SJ61','7SJ62','7SJ64','7SJ82','7SJ85'],'7SA / 7SD line':['7SA52','7SA61','7SD52','7SD61'],'7UT transformer':['7UT612','7UT613','7UT633','7UT635','7UT82','7UT85','7UT86','7UT87'],'7SR Reyrolle':['7SR11','7SR12','7SR45']},
+ 'SEL':{'Feeder':['SEL-351','SEL-751'],'Transformer':['SEL-387','SEL-487E','SEL-787'],'Line':['SEL-311C','SEL-411L','SEL-421']},'Other':{'Type your own':[]}};
+/* Only models whose formula was checked get a calculator link. */
+function diffFor(model){const m=String(model||'').toUpperCase().replace(/[\s-]/g,'');if(/^P64[235]/.test(m))return DKEYS[0];if(/^P54[3-6]/.test(m))return DKEYS[1];if(/^(RET|RED)(650|670)/.test(m))return DKEYS[2];if(/^7UT6/.test(m))return DKEYS[3];if(/^SEL387/.test(m))return DKEYS[4];return''}
+function addPicker(){const make=$('#make');if(!make||$('#libMake'))return;
+ make.closest('.grid').insertAdjacentHTML('beforebegin',`<div class="picker"><div><label for="libMake">Relay library: maker</label><select id="libMake">${opts([['','Choose'],...Object.keys(LIB).map(k=>[k,k])])}</select></div><div><label for="libFam">Series</label><select id="libFam"></select></div><div><label for="libVar">Variant</label><select id="libVar"></select></div></div>`);
+ $('#libMake').onchange=e=>{const f=LIB[e.target.value]||{};$('#libFam').innerHTML=opts([['','Choose'],...Object.keys(f).map(k=>[k,k])]);$('#libVar').innerHTML=''};
+ $('#libFam').onchange=()=>{$('#libVar').innerHTML=opts([['','Choose'],...((LIB[$('#libMake').value]||{})[$('#libFam').value]||[]).map(k=>[k,k])])};
+ $('#libVar').onchange=e=>{if(!e.target.value)return;$('#make').value=$('#libMake').value.split(' ')[0];$('#model').value=e.target.value;toast(e.target.value+' selected')};}
+
+/* ---------- icons ---------- */
+const G={home:'M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6',work:'M4 7h16v13H4zM9 7V4h6v3M4 12h16',tools:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',rec:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',set:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
+ trf:'M9 12a5 5 0 1 0 .1 0M15 12a5 5 0 1 0 .1 0',bolt:'M13 2 5 13h6l-1 9 9-12h-6z',curve:'M4 3v17h17M7 5c1 9 5 12 13 13',diff:'M4 3v17h17M4 15h5l5-4 6-7',ohm:'M5 20h5v-3C3 13 5 4 12 4s9 9 2 13v3h5',meter:'M3 17a9 9 0 0 1 18 0M12 17l4-6M3 20h18',drop:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',phase:'M12 3 21 19H3zM12 3v10M12 13l9 6M12 13l-9 6',cable:'M3 7h6c6 0 0 10 6 10h6M3 5v4M21 15v4',calc:'M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1',check:'M4 4h16v16H4zM8 12l3 3 5-6',doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',cal:'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',search:'M11 4a7 7 0 1 0 .1 0M16 16l5 5',pen:'M4 20h4L20 8l-4-4L4 16z',pin:'M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7v4M10 9h4',clock:'M12 3a9 9 0 1 0 .1 0M12 7v6l4 2',play:'M7 4l13 8-13 8z'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${G[n]||G.calc}"/></svg>`;
+const TICON={'Profiles':'doc','Trf Study':'trf','Quick Calc':'calc','Transformer Rating':'trf','Regulation':'curve','Efficiency':'meter','Transformer Loading':'meter','Tap Calculator':'set','Vector Group Info':'clock',
+ 'IR and PI':'ohm','Turns Ratio':'trf','Vector Group':'phase','CT Ratio Burden':'trf','CB Test':'clock','DC System':'bolt','Winding Resistance':'ohm','Open Circuit Test':'meter','Short Circuit Test':'bolt','Magnetic Balance':'phase','Excitation Current':'meter','Oil BDV':'drop','Tan Delta':'phase','Checklist':'check',
+ 'Test Entry':'play','87T Slope':'diff','IDMT Curve':'curve','Relay OC EF':'curve','REF High Impedance':'ohm','CT PT Ratio':'calc','Distance Reach':'pin',
+ 'Power Calculator':'bolt','kW kVA kVAR':'calc','Power Factor':'phase','Voltage Drop':'cable','Load Current':'cable','Cable Sizing':'cable','Short Circuit':'bolt','Impedance Frequency':'curve','R X Z':'phase','Star Delta':'phase',
+ 'Job':'play','Daily Work':'pen','Tasks':'check','Stations':'pin','Schedule':'clock','Calendar':'cal','Month Report':'doc','Search':'search','Reports':'doc','Backup':'set'};
+const LABEL={'87T Slope':'Differential','IDMT Curve':'IDMT curves','Relay OC EF':'O/C and E/F','Test Entry':'Relay test','Job':'Start a job','Backup':'Backup and settings','Reports':'Test reports'};
+const label=n=>LABEL[n]||n;
+
+/* ---------- navigation: five areas ---------- */
+const AREAS=[['Home','home','Home',['Home']],['work','work','Work',['Job','Daily Work','Tasks','Stations','Schedule']],['tools','tools','Tools',['Technical']],['records','rec','Records',['Calendar','Month Report','Search','Reports']],['Backup','set','Settings',['Backup']]];
+const isTool=t=>SUB.some(g=>GROUPS[g].some(x=>x[0]===t));
+const areaOf=t=>t==='Home'?'Home':t==='Backup'?'Backup':(t==='Technical'||SUB.includes(t)||isTool(t))?'tools':(t==='Office'||AREAS[1][3].includes(t))?'work':'records';
+let lastDrawn='';
+render=function(){if(!VIEWS[tab])tab='Home';$('#main').oninput=null;$('#nav').classList.remove('open');document.querySelectorAll('.modal,.palette').forEach(m=>m.remove());const area=areaOf(tab),fresh=lastDrawn!==tab;lastDrawn=tab;
+ $('#nav').innerHTML=AREAS.map(a=>`<button data-tab="${a[0]==='work'?'Job':a[0]==='tools'?'Technical':a[0]==='records'?'Calendar':a[0]}" class="${a[0]===area?'on':''}" aria-current="${a[0]===area?'page':'false'}">${ic(a[1])}<span>${a[2]}</span></button>`).join('');
+ VIEWS[tab]();
+ const main=$('#main');let strip='';
+ if(area==='work'||area==='records')strip=`<div class="strip" role="navigation" aria-label="Section">${AREAS.find(a=>a[0]===area)[3].map(n=>`<button data-go="${n}" class="${n===tab?'on':''}">${label(n)}</button>`).join('')}</div>`;
+ else if(isTool(tab)){const g=SUB.find(g=>GROUPS[g].some(x=>x[0]===tab));strip=`<div class="strip" role="navigation" aria-label="Tools"><button data-go="Technical" class="back">‹ All tools</button>${GROUPS[g].map(x=>`<button data-go="${x[0]}" class="${x[0]===tab?'on':''}">${label(x[0])}</button>`).join('')}</div>`}
+ if(strip){main.insertAdjacentHTML('afterbegin',strip);main.querySelectorAll('.strip [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));const on=main.querySelector('.strip .on');if(on)on.parentElement.scrollLeft=on.offsetLeft-60}
+ if(tab==='Stations')addPicker();
+ if(fresh){main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter')}};
+
+const appIcon=n=>{const g=SUB.find(g=>GROUPS[g].some(x=>x[0]===n));return`<button class="app" data-go="${esc(n)}"><i class="${GCLASS[g]||'g0'}">${ic(TICON[n])}</i><span>${esc(label(n))}</span></button>`};
+let toolCat='All';
+function launcher(){const cats=['All','Favourites',...SUB];
+ $('#main').innerHTML=`<div class="pagehead"><h1>Tools</h1><input id="tsearch" type="search" placeholder="Search ${allTools().length} tools" aria-label="Search tools"></div><div class="seg">${cats.map(c=>`<button data-cat="${c}" class="${c===toolCat?'on':''}">${c}</button>`).join('')}</div><div id="tlist"></div>`;
+ const draw=()=>{const q=$('#tsearch').value.trim().toLowerCase();const groups=q?[['Results',allTools().filter(x=>(x[0]+' '+label(x[0])+' '+x[2]).toLowerCase().includes(q)).map(x=>x[0])]]:toolCat==='Favourites'?[['Favourites',DB.meta.favs.filter(n=>VIEWS[n])]]:(toolCat==='All'?SUB:[toolCat]).map(g=>[g,GROUPS[g].map(x=>x[0])]);
+  $('#tlist').innerHTML=groups.map(([g,l])=>`<h2 class="rule">${g}</h2>${l.length?`<div class="apps">${l.map(appIcon).join('')}</div>`:`<p class="note">${g==='Favourites'?'Tap ★ on any tool to pin it here.':'Nothing found.'}</p>`}`).join('');wireGo()};
+ $('#tsearch').oninput=draw;$('#main').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{toolCat=b.dataset.cat;$('#tsearch').value='';$('#main').querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();}
+VIEWS.Technical=()=>{launcher()};SUB.forEach(g=>VIEWS[g]=()=>{toolCat=g;launcher()});
+
+/* ---------- guided job: station, relay, action ---------- */
+const job={st:'',eq:''};
+VIEWS.Job=()=>{if(job.st&&!DB.stations.some(s=>s.id===job.st))job.st='';if(job.eq&&!equip(job.eq))job.eq='';const step=job.eq?3:job.st?2:1,e=job.eq&&equip(job.eq);
+ const head=`<div class="pagehead"><h1>Start a job</h1></div><ol class="steps3">${[['Station',job.st?station(job.st).name:'Choose'],['Relay',e?`${e.bay} · ${e.model||'relay'}`:'Choose'],['Action','Test or review']].map((s,i)=>`<li class="${i+1<step?'done':i+1===step?'now':''}"><button data-step="${i+1}" ${i+1>step?'disabled':''}><em>${i+1<step?'✓':i+1}</em><b>${s[0]}</b><small>${esc(s[1])}</small></button></li>`).join('')}</ol>`;
+ let body='';
+ if(step===1)body=DB.stations.length?`<input id="jq" type="search" placeholder="Search ${DB.stations.length} stations" aria-label="Search stations"><div class="list">${[...DB.stations].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>{const n=DB.equip.filter(x=>x.stationId===s.id).length;return`<button class="li" data-st="${s.id}"><span><b>${esc(s.name)}</b><small>${esc([s.code,s.kv].filter(Boolean).join(' · '))}</small></span><span class="note">${n} relay${n===1?'':'s'} ›</span></button>`}).join('')}</div>`:'<p class="note">No stations yet.</p><button class="btn" data-go="Stations">Add stations</button>';
+ if(step===2){const p=new Map();DB.equip.filter(x=>x.stationId===job.st).forEach(x=>{if(!p.has(x.bay))p.set(x.bay,[]);p.get(x.bay).push(x)});
+  body=p.size?`<div class="list">${[...p].map(([bay,l])=>`<h3>${esc(bay)}</h3>${l.map(x=>{const d=due(x);return`<button class="li" data-eq="${x.id}"><span><b>${esc(x.role||'Relay')} · ${esc(`${x.make} ${x.model}`)}</b><small>${esc(x.serial?'Serial '+x.serial:x.func||'')}</small></span><span class="${d.status}">${d.status==='Never'?'Not tested':d.status}</span></button>`}).join('')}`).join('')}</div>`:'<p class="note">This station has no relays yet.</p><button class="btn" data-go="Stations">Add relays</button>'}
+ if(step===3){const d=due(e),m=diffFor(e.model),hist=DB.tests.filter(t=>t.equipId===e.id).sort((a,b)=>b.date.localeCompare(a.date));
+  body=`<div class="facts">${[['Relay',`${e.make} ${e.model}`],['Role',e.role||'—'],['CT / PT',`${e.ct||'—'} / ${e.pt||'—'}`],['Serial',e.serial||'—'],['Last test',d.last||'—'],['Next due',d.next||'—']].map(f=>`<div><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
+  <div class="actrow"><button class="act primary" id="jNew">${ic('play')}<span><b>New test</b><small>Blank record for this relay</small></span></button>${hist.length?`<button class="act" id="jCopy">${ic('doc')}<span><b>Repeat last test</b><small>Same settings, empty readings</small></span></button>`:''}${m?`<button class="act" id="jDiff">${ic('diff')}<span><b>Differential check</b><small>${esc(m)}</small></span></button>`:''}<button class="act" id="jWork">${ic('pen')}<span><b>Log work</b><small>Daily work for this station</small></span></button></div>
+  <h2 class="rule">History</h2>${timeline(allItems().filter(x=>hist.some(t=>t.id===x.id)))}`}
+ $('#main').innerHTML=head+`<div class="stepbody">${body}</div>`;wireGo();wireOpen();
+ const on=(s,f)=>$('#main').querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+ on('[data-st]',b=>{job.st=b.dataset.st;job.eq='';render()});on('[data-eq]',b=>{job.eq=b.dataset.eq;render()});on('[data-step]',b=>{if(b.dataset.step==='1'){job.st='';job.eq=''}if(b.dataset.step==='2')job.eq='';render()});
+ if($('#jq'))$('#jq').oninput=ev=>{const q=ev.target.value.toLowerCase();document.querySelectorAll('.list .li').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q))};
+ const start=copy=>{if(DB.draft&&DB.draft.rows.some(r=>r.meas||r.set)&&!confirm('Discard the unfinished test entry?'))return;DB.draft=newDraft(e.id);if(copy){const l=DB.tests.filter(t=>t.equipId===e.id).sort((a,b)=>a.date.localeCompare(b.date)).pop();DB.draft.rows=l.rows.map(r=>({...r,meas:'',measT:'',override:''}))}save(false);show('Test Entry')};
+ if($('#jNew'))$('#jNew').onclick=()=>start(false);if($('#jCopy'))$('#jCopy').onclick=()=>start(true);
+ if($('#jDiff'))$('#jDiff').onclick=()=>{const t=TOOLS['87T Slope'];toolState['87T Slope']={d:{...Object.fromEntries(t.fields.map(f=>[f[0],f[2]])),relay:diffFor(e.model)},stationId:e.stationId,date:today(),title:`${e.bay} ${e.model}`,id:'',info:{}};show('87T Slope')};
+ if($('#jWork'))$('#jWork').onclick=()=>{wEdit='';show('Daily Work');$('#ws').value=e.stationId};};
+VIEWS.Office=VIEWS.Job;VIEWS['Saved Data']=()=>VIEWS.Calendar();
+
+/* ---------- home ---------- */
+VIEWS.Home=()=>{const h=new Date().getHours(),dues=DB.equip.map(e=>({e,...due(e)})),n=s=>dues.filter(x=>x.status===s).length,open=DB.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')),items=allItems(),now=items.filter(x=>x.date===today()),stale=DB.meta.changed&&(!DB.meta.lastBackup||DB.meta.changed>DB.meta.lastBackup);
+ const att=[...dues.filter(x=>x.status==='Overdue'||x.status==='Due').sort((a,b)=>a.next.localeCompare(b.next)).slice(0,5).map(x=>[`${station(x.e.stationId).name} · ${x.e.bay}`,x.next,x.status]),...open.slice(0,5).map(t=>[t.text,t.due||'no date',''])];
+ const week=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ymd(d);return{k,day:d.toLocaleDateString('en-IN',{weekday:'narrow'}),n:items.filter(x=>x.date===k).length}}),max=Math.max(1,...week.map(x=>x.n));
+ const quick=[...new Set([...DB.meta.favs,...DB.meta.recent,'Relay OC EF','87T Slope','IR and PI','Turns Ratio','Winding Resistance','Cable Sizing','Transformer Rating','Checklist'])].filter(x=>VIEWS[x]).slice(0,8);
+ $('#main').innerHTML=`${temporary?'<p class="banner"><b>Preview only: nothing will be saved here.</b> Use your installed app.</p>':''}
+ <div class="welcome"><small>${esc(new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</small><h1>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${DB.meta.tester?', '+esc(DB.meta.tester):''}</h1>
+ <button class="start" data-go="Job">${ic('play')}<span><b>Start a job</b><small>Station › relay › test › report</small></span><span aria-hidden="true">›</span></button></div>
+ ${stale&&!temporary?'<p class="banner"><span><b>Backup pending.</b> Changes are only on this device.</span> <button class="btn sm" data-go="Backup">Back up</button></p>':''}
+ <div class="strip4">${[['Done today',now.length,''],['Open tasks',open.length,''],['Overdue',n('Overdue'),n('Overdue')?'bad':''],['Due in 30 days',n('Due'),n('Due')?'mid':'']].map(k=>`<div class="${k[2]}"><b data-count="${k[1]}">${k[1]}</b><span>${k[0]}</span></div>`).join('')}</div>
+ <h2 class="rule">Quick tools<button class="link" data-go="Technical">All tools ›</button></h2><div class="apps">${quick.map(appIcon).join('')}</div>
+ <div class="two"><section><h2 class="rule">Needs attention</h2>${att.map(a=>`<div class="line"><span>${esc(a[0])}</span><span class="${a[2]}">${esc(a[1])}</span></div>`).join('')||'<p class="note">Nothing overdue and no open tasks.</p>'}</section>
+ <section><h2 class="rule">Last 7 days<button class="link" data-go="Calendar">Calendar ›</button></h2><div class="bars">${week.map(x=>`<button data-date="${x.k}" aria-label="${x.k}: ${x.n} entries"><b>${x.n||''}</b><i style="height:${x.n?Math.max(8,x.n/max*72):3}px"></i><span>${x.day}</span></button>`).join('')}</div></section></div>
+ <h2 class="rule">Today's work<button class="link" data-go="Daily Work">Add ›</button></h2>${timeline(now)}`;
+ wireGo();wireOpen();$('#main').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{calDay=b.dataset.date;calMonth=calDay.slice(0,7);show('Calendar')});};
+
+/* ---------- quick find ---------- */
+function palette(){if($('.palette'))return;const m=document.createElement('div');m.className='palette';m.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Quick find"><input type="search" placeholder="Find a tool, page, station or relay" aria-label="Quick find"><div class="hits"></div><button class="btn alt">Close</button></div>`;document.body.appendChild(m);
+ const inp=m.querySelector('input'),out=m.querySelector('.hits');
+ const all=()=>[...[...AREAS[1][3],...AREAS[3][3],'Backup',...allTools().map(x=>x[0])].map(n=>({t:label(n),s:(allTools().find(x=>x[0]===n)||[])[2]||'Page',go:()=>show(n),i:TICON[n]})),...DB.stations.map(s=>({t:s.name,s:'Station',i:'pin',go:()=>{job.st=s.id;job.eq='';show('Job')}})),...DB.equip.map(e=>({t:`${station(e.stationId).name} · ${relayName(e)}`,s:'Relay',i:'bolt',go:()=>{job.st=e.stationId;job.eq=e.id;show('Job')}}))];
+ let hits=[];const draw=()=>{const w=inp.value.toLowerCase().split(/\s+/).filter(Boolean);hits=all().filter(x=>w.every(q=>(x.t+' '+x.s).toLowerCase().includes(q))).slice(0,12);out.innerHTML=hits.map((x,i)=>`<button class="li" data-i="${i}">${ic(x.i)}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('')||'<p class="note">Nothing found.</p>'};
+ inp.oninput=draw;inp.onkeydown=e=>{if(e.key==='Enter'&&hits[0]){m.remove();hits[0].go()}if(e.key==='Escape')m.remove()};
+ m.onclick=e=>{const b=e.target.closest('[data-i]');if(b){m.remove();hits[b.dataset.i].go()}else if(e.target===m||e.target.matches('.btn'))m.remove()};draw();inp.focus();}
+$('#hFind').onclick=palette;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palette()}});
+$('#hMore').onclick=e=>{e.stopPropagation();const open=$('#more').classList.toggle('open');$('#hMore').setAttribute('aria-expanded',open)};
+addEventListener('click',()=>{$('#more').classList.remove('open');$('#hMore').setAttribute('aria-expanded','false')});
+$('#hHome').onclick=()=>show('Home');
+
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{idb=await openStore();if(!idb){try{localStorage.getItem(KEY)}catch(e){temporary=true}}
  try{if(!temporary)DB=migrate(await readStore())}catch(e){$('#main').innerHTML='<div class="card warn">Could not load saved data, so nothing was changed. '+esc(e.message)+'</div>';return;}
